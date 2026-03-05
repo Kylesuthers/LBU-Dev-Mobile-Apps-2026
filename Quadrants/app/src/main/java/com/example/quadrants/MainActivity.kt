@@ -3,6 +3,7 @@ package com.example.quadrants
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -39,11 +41,12 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun Quadrant(title:String, message:String, modifier: Modifier = Modifier) {
+fun Quadrant(title: String, message: String, backgroundColour: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp)
+            .background(backgroundColour),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -70,6 +73,8 @@ fun QuadrantsPreview() {
         Quadrant(
             stringResource(R.string.first_title),
             stringResource(R.string.first_description),
+            backgroundColour = colorResource(R.color.quadrant_1_bg)
+
         )
     }
 }

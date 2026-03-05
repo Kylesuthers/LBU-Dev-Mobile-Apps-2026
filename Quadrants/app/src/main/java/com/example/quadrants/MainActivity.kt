@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -66,6 +67,9 @@ fun Quadrant(title:String, message:String, modifier: Modifier = Modifier) {
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant(title = "title", message = "message")
+        Quadrant(
+            stringResource(R.string.first_title),
+            stringResource(R.string.first_description),
+        )
     }
 }

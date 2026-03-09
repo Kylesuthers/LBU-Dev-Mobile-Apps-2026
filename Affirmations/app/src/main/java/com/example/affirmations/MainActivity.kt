@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -103,8 +104,11 @@ fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Mod
             affirmation ->
             AffirmationCard(
                 affirmation = affirmation,
-                modifier = Modifier.padding(8.dp)
-            )
+                modifier = Modifier
+                    .padding(8.dp)
+                    .clickable {
+
+                    }            )
         }
     }
 }

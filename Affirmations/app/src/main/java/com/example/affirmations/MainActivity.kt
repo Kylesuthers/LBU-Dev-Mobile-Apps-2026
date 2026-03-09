@@ -70,7 +70,7 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun AffirmationList(affirmationList: List<Affirmation>) {
+fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
 
 }
 

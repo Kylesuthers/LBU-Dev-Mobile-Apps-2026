@@ -7,9 +7,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.weight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.quadrants.ui.theme.QuadrantsTheme
@@ -43,35 +46,51 @@ class MainActivity : ComponentActivity() {
 fun QuadrantsScreen(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
 
-        Row(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
             Quadrant(
                 title = stringResource(R.string.first_title),
                 message = stringResource(R.string.first_description),
                 backgroundColour = colorResource(R.color.quadrant_1_bg),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
             )
 
             Quadrant(
                 title = stringResource(R.string.second_title),
                 message = stringResource(R.string.second_description),
                 backgroundColour = colorResource(R.color.quadrant_2_bg),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
             )
         }
 
-        Row(modifier = Modifier.weight(1f)) {
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+        ) {
             Quadrant(
                 title = stringResource(R.string.third_title),
                 message = stringResource(R.string.third_description),
                 backgroundColour = colorResource(R.color.quadrant_3_bg),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
             )
 
             Quadrant(
                 title = stringResource(R.string.fourth_title),
                 message = stringResource(R.string.fourth_description),
                 backgroundColour = colorResource(R.color.quadrant_4_bg),
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
             )
         }
     }
@@ -91,8 +110,17 @@ fun Quadrant(
             .background(backgroundColour)
             .padding(16.dp)
     ) {
-        Text(text = title)
-        Text(text = message)
+        Text(
+            text = title,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+
+        Text(
+            text = message,
+            textAlign = TextAlign.Center
+
+        )
     }
 }
 

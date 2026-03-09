@@ -29,7 +29,12 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    //MainPage()
+                    Quadrant(
+                        stringResource(R.string.first_title),
+                        stringResource(R.string.first_description),
+                        backgroundColour = colorResource(R.color.quadrant_1_bg)
+
+                    )
                 }
             }
         }

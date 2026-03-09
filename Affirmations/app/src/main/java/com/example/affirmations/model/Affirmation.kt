@@ -5,6 +5,6 @@ import androidx.annotation.StringRes
 
 
 data class Affirmation(
-    @StringRes stringResourceId: Int,
-    @DrawableRes imageResourceId: Int
+    @StringRes val stringResourceId: Int,
+    @DrawableRes val imageResourceId: Int
 )

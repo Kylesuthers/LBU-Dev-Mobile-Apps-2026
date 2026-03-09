@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    MainPage()
+                    AffirmationsApp()
                 }
             }
         }
@@ -43,7 +43,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainPage(modifier: Modifier = Modifier) {
+fun AffirmationsApp(modifier: Modifier = Modifier) {
 
 }
 
@@ -69,12 +69,22 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
     }
 }
 
+
+
+@Preview
+@Composable
+private fun AffirmationCardPreview() {
+    AffirmationCard(
+        Affirmation(R.string.affirmation1, R.drawable.image1)
+    )
+}
+
 @Preview(showBackground = true,
     showSystemUi = true,
     name = "My Preview")
 @Composable
 fun AffirmationsPreview() {
     AffirmationsTheme {
-        MainPage()
+        AffirmationsApp()
     }
 }

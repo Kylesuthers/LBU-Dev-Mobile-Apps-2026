@@ -1,8 +1,6 @@
 package com.example.affirmations
 
-
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -25,6 +23,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -33,17 +35,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.example.affirmations.data.Datasource
 import com.example.affirmations.model.Affirmation
 import com.example.affirmations.ui.theme.AffirmationsTheme
-
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             AffirmationsTheme {
-                // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -58,6 +59,11 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
+    val affirmations = Datasource().loadAffirmations()
+
+    var selectedAffirmation by remember {
+        mutableStateOf<Affirmation?>(null)
+    }
 
     Surface(
         modifier = Modifier
@@ -73,8 +79,35 @@ fun AffirmationsApp() {
             )
     ) {
         AffirmationList(
-            affirmationList = Datasource().loadAffirmations()
+            affirmationList = affirmations,
+            onItemClick = { affirmation ->
+                selectedAffirmation = affirmation
+            }
         )
+
+        if (selectedAffirmation != null) {
+            Dialog(onDismissRequest = { selectedAffirmation = null }) {
+                Card(
+                    shape = MaterialTheme.shapes.medium
+                ) {
+                    Column {
+                        Image(
+                            painter = painterResource(selectedAffirmation!!.imageResourceId),
+                            contentDescription = stringResource(selectedAffirmation!!.stringResourceId),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(180.dp),
+                            contentScale = ContentScale.Crop
+                        )
+
+                        Text(
+                            text = stringResource(selectedAffirmation!!.stringResourceId),
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -100,33 +133,34 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
+fun AffirmationList(
+    affirmationList: List<Affirmation>,
+    onItemClick: (Affirmation) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
 
     LazyColumn(modifier = modifier) {
-        items(affirmationList) {
-            affirmation ->
+        items(affirmationList) { affirmation ->
+
+            val affirmationText = stringResource(affirmation.stringResourceId)
+
             AffirmationCard(
                 affirmation = affirmation,
                 modifier = Modifier
                     .padding(8.dp)
                     .clickable {
-                        Toast.makeText(
-                            context,
-                            affirmation.stringResourceId,
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }            )
+                       onItemClick(affirmation)
+
+
+                        onItemClick(affirmation)
+                    }
+            )
         }
     }
 }
 
-
-
-
-@Preview(showBackground = true,
-    showSystemUi = true,
-    name = "My Preview")
+@Preview(showBackground = true, showSystemUi = true, name = "My Preview")
 @Composable
 fun AffirmationsPreview() {
     AffirmationsTheme {

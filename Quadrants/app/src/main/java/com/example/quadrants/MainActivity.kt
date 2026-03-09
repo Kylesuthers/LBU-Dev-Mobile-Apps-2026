@@ -6,8 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.weight
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,7 +23,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.quadrants.ui.theme.QuadrantsTheme
 
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,12 +32,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    Quadrant(
-                        stringResource(R.string.first_title),
-                        stringResource(R.string.first_description),
-                        backgroundColour = colorResource(R.color.quadrant_1_bg)
-
-                    )
+                    QuadrantsScreen()
                 }
             }
         }
@@ -44,38 +40,66 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Quadrant(title: String, message: String, backgroundColour: Color, modifier: Modifier = Modifier) {
+fun QuadrantsScreen(modifier: Modifier = Modifier) {
+    Column(modifier = modifier.fillMaxSize()) {
+
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = stringResource(R.string.first_title),
+                message = stringResource(R.string.first_description),
+                backgroundColour = colorResource(R.color.quadrant_1_bg),
+                modifier = Modifier.weight(1f)
+            )
+
+            Quadrant(
+                title = stringResource(R.string.second_title),
+                message = stringResource(R.string.second_description),
+                backgroundColour = colorResource(R.color.quadrant_2_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        Row(modifier = Modifier.weight(1f)) {
+            Quadrant(
+                title = stringResource(R.string.third_title),
+                message = stringResource(R.string.third_description),
+                backgroundColour = colorResource(R.color.quadrant_3_bg),
+                modifier = Modifier.weight(1f)
+            )
+
+            Quadrant(
+                title = stringResource(R.string.fourth_title),
+                message = stringResource(R.string.fourth_description),
+                backgroundColour = colorResource(R.color.quadrant_4_bg),
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+fun Quadrant(
+    title: String,
+    message: String,
+    backgroundColour: Color,
+    modifier: Modifier = Modifier
+) {
     Column(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
-            .fillMaxSize()
             .background(backgroundColour)
             .padding(16.dp)
-
     ) {
-        Text(
-            text = title,
-            )
-        Text(
-            text = message,
-            )
+        Text(text = title)
+        Text(text = message)
     }
-
 }
-
-
-
 
 @Preview(showBackground = true)
 @Composable
 fun QuadrantsPreview() {
     QuadrantsTheme {
-        Quadrant(
-            stringResource(R.string.first_title),
-            stringResource(R.string.first_description),
-            backgroundColour = colorResource(R.color.quadrant_1_bg)
-
-        )
+        QuadrantsScreen()
     }
 }

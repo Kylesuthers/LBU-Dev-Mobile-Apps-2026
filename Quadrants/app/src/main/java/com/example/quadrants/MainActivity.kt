@@ -48,8 +48,9 @@ fun Quadrant(title: String, message: String, backgroundColour: androidx.compose.
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
             .background(backgroundColour)
+            .padding(16.dp)
+
     ) {
         Text(
             text = title,

@@ -9,6 +9,12 @@
     <string name="third_description">A layout composable that places its children in a horizontal sequence.</string>
     <string name="fourth_title">Column composable</string>
     <string name="fourth_description">A layout composable that places its children in a vertical sequence.</string>
+
+    <string name="england">England</string>
+    <string name="scotland">Scotland</string>
+    <string name="wales">Wales</string>
+    <string name="n_ireland">Northern Ireland</string>
+
     <string name="jetpack_compose_short_desc"></string>
 
 </resources>

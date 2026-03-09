@@ -1,6 +1,7 @@
 package com.example.affirmations
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
@@ -150,8 +151,11 @@ fun AffirmationList(
                 modifier = Modifier
                     .padding(8.dp)
                     .clickable {
-                       onItemClick(affirmation)
-
+                        Toast.makeText(
+                            context,
+                            affirmationText,
+                            Toast.LENGTH_SHORT
+                        ).show()
 
                         onItemClick(affirmation)
                     }

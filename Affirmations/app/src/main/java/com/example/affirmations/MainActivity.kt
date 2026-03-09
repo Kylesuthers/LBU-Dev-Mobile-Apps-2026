@@ -76,6 +76,10 @@ fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Mod
     LazyColumn(modifier = modifier) {
         items(affirmationList) {
             affirmation ->
+            AffirmationCard(
+                affirmation = affirmation,
+                modifier = Modifier.padding(8.dp)
+            )
         }
     }
 }

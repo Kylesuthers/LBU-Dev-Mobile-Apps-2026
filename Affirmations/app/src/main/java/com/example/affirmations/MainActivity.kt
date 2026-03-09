@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
 fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
     Surface() {
-        
+
     }
 }
 

@@ -75,6 +75,7 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 fun AffirmationList(affirmationList: List<Affirmation>, modifier: Modifier = Modifier) {
     LazyColumn(modifier = modifier) {
         items(affirmationList) {
+            affirmation ->
         }
     }
 }

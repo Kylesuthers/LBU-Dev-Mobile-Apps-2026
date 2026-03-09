@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -45,8 +46,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun AffirmationsApp(modifier: Modifier = Modifier) {
-
+fun AffirmationsApp() {
+    val layoutDirection = LocalLayoutDirection.current
 }
 
 
@@ -91,6 +92,7 @@ private fun AffirmationCardPreview() {
         Affirmation(R.string.affirmation1, R.drawable.image1)
     )
 }
+
 
 @Preview(showBackground = true,
     showSystemUi = true,

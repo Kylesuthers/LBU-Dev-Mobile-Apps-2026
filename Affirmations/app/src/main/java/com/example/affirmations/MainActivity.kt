@@ -48,6 +48,9 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
+    Surface() {
+        
+    }
 }
 
 

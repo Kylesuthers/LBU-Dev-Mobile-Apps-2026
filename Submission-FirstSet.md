@@ -12,9 +12,9 @@ the /images folder in the top-level repo.\
 
 ### Quadrants ###
 
-|   **First Part ${\color{green}-- todo}$**    |    **Extension ${\color{green}-- todo}$**    |
+|   **First Part ${\color{green}-- Completed}$**    |    **Extension ${\color{green}-- Completed}$**    |
 |:--------------------------------------------:|:--------------------------------------------:|
-| ![quadrant part 1](./images/quadrant_codelab_finished.png) | ![quadrant part 2](./images/placeholder.jpg) |
+| ![quadrant part 1](./images/quadrant_codelab_finished.png) | ![quadrant part 2](./images/quadrant_final_with_flags.png) |
 
 ---
 ### Woof ###

@@ -35,7 +35,7 @@ the /images folder in the top-level repo.\
 
 |     **First Part ${\color{blue}-- tCompleted}$**     |     **Extension ${\color{blue}-- Completed}$**      |
 |:-----------------------------------------------:|:-----------------------------------------------:|
-| ![affirmation part 1](./images/affirmation_codelab_done.png) | ![affirmation part 2](./images/affirmation_codelab_done.png) |
+| ![affirmation part 1](./images/affirmation_codelab_done.png) | ![affirmation part 2](./images/affirmation_toast_image_dialog.png) |
 
 
 ---

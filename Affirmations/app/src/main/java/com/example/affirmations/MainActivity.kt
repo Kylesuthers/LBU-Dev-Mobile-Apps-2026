@@ -24,10 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -36,7 +32,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import com.example.affirmations.data.Datasource
 import com.example.affirmations.model.Affirmation
 import com.example.affirmations.ui.theme.AffirmationsTheme
@@ -62,10 +57,6 @@ fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
     val affirmations = Datasource().loadAffirmations()
 
-    var selectedAffirmation by remember {
-        mutableStateOf<Affirmation?>(null)
-    }
-
     Surface(
         modifier = Modifier
             .fillMaxSize()
@@ -80,40 +71,16 @@ fun AffirmationsApp() {
             )
     ) {
         AffirmationList(
-            affirmationList = affirmations,
-            onItemClick = { affirmation ->
-                selectedAffirmation = affirmation
-            }
+            affirmationList = affirmations
         )
-
-        if (selectedAffirmation != null) {
-            Dialog(onDismissRequest = { selectedAffirmation = null }) {
-                Card(
-                    shape = MaterialTheme.shapes.medium
-                ) {
-                    Column {
-                        Image(
-                            painter = painterResource(selectedAffirmation!!.imageResourceId),
-                            contentDescription = stringResource(selectedAffirmation!!.stringResourceId),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(180.dp),
-                            contentScale = ContentScale.Crop
-                        )
-
-                        Text(
-                            text = stringResource(selectedAffirmation!!.stringResourceId),
-                            modifier = Modifier.padding(16.dp)
-                        )
-                    }
-                }
-            }
-        }
     }
 }
 
 @Composable
-fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
+fun AffirmationCard(
+    affirmation: Affirmation,
+    modifier: Modifier = Modifier
+) {
     Card(modifier = modifier) {
         Column {
             Image(
@@ -124,6 +91,7 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
                     .height(194.dp),
                 contentScale = ContentScale.Crop
             )
+
             Text(
                 text = stringResource(affirmation.stringResourceId),
                 modifier = Modifier.padding(16.dp),
@@ -136,7 +104,6 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 @Composable
 fun AffirmationList(
     affirmationList: List<Affirmation>,
-    onItemClick: (Affirmation) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -156,8 +123,6 @@ fun AffirmationList(
                             affirmationText,
                             Toast.LENGTH_SHORT
                         ).show()
-
-                        onItemClick(affirmation)
                     }
             )
         }

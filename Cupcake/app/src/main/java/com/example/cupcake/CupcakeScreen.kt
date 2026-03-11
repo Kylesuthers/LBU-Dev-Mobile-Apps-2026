@@ -64,6 +64,13 @@ fun CupcakeAppBar(
     )
 }
 
+enum class CupcakeScreen() {
+    Start,
+    Flavour,
+    Pickup,
+    Summary
+}
+
 @Composable
 fun CupcakeApp(
     viewModel: OrderViewModel = viewModel(),

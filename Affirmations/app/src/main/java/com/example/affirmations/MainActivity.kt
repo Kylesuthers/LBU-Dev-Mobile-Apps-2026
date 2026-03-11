@@ -18,7 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -26,7 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -62,8 +62,8 @@ fun AffirmationsApp() {
     val layoutDirection = LocalLayoutDirection.current
     val affirmations = Datasource().loadAffirmations()
 
-    var selectedAffirmation by remember {
-        mutableStateOf<Affirmation?>(null)
+    var selectedAffirmationIndex by rememberSaveable {
+        mutableStateOf(-1)
     }
 
     Surface(
@@ -81,20 +81,20 @@ fun AffirmationsApp() {
     ) {
         AffirmationList(
             affirmationList = affirmations,
-            onItemClick = { affirmation ->
-                selectedAffirmation = affirmation
+            onItemClick = { index ->
+                selectedAffirmationIndex = index
             }
         )
 
-        if (selectedAffirmation != null) {
-            Dialog(onDismissRequest = { selectedAffirmation = null }) {
+        if (selectedAffirmationIndex != -1) {
+            Dialog(onDismissRequest = { selectedAffirmationIndex = -1 }) {
                 Card(
                     shape = MaterialTheme.shapes.medium
                 ) {
                     Column {
                         Image(
-                            painter = painterResource(selectedAffirmation!!.imageResourceId),
-                            contentDescription = stringResource(selectedAffirmation!!.stringResourceId),
+                            painterResource(affirmations[selectedAffirmationIndex].imageResourceId),
+                            stringResource(affirmations[selectedAffirmationIndex].stringResourceId),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(180.dp),
@@ -102,7 +102,7 @@ fun AffirmationsApp() {
                         )
 
                         Text(
-                            text = stringResource(selectedAffirmation!!.stringResourceId),
+                            text = stringResource(affirmations[selectedAffirmationIndex].stringResourceId),
                             modifier = Modifier.padding(16.dp)
                         )
                     }
@@ -136,13 +136,13 @@ fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
 @Composable
 fun AffirmationList(
     affirmationList: List<Affirmation>,
-    onItemClick: (Affirmation) -> Unit,
+    onItemClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
 
     LazyColumn(modifier = modifier) {
-        items(affirmationList) { affirmation ->
+        itemsIndexed(affirmationList) { index, affirmation ->
 
             val affirmationText = stringResource(affirmation.stringResourceId)
 
@@ -157,7 +157,7 @@ fun AffirmationList(
                             Toast.LENGTH_SHORT
                         ).show()
 
-                        onItemClick(affirmation)
+                        onItemClick(index)
                     }
             )
         }

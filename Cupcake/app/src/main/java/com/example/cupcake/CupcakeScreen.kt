@@ -77,12 +77,10 @@ fun CupcakeAppBar(
 
 enum class CupcakeScreen() {
     Start,
-    Flavour,
+    Flavor,
     Pickup,
     Summary
 }
-
-
 
 @Composable
 fun CupcakeApp(
@@ -108,16 +106,21 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Start.name) {
                 StartOrderScreen(
                     quantityOptions = DataSource.quantityOptions,
+                    onNextButtonClicked = {
+                        viewModel.setQuantity(it)
+                        navController.navigate(CupcakeScreen.Flavor.name)
+                    },
                     modifier = Modifier.fillMaxSize()
                         .padding(dimensionResource(R.dimen.padding_medium))
                 )
             }
-            composable(route = CupcakeScreen.Flavour.name) {
+            composable(route = CupcakeScreen.Flavor.name) {
                 val context = LocalContext.current
                 SelectOptionScreen(
                     subtotal = uiState.price,
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
                     options = DataSource.flavors.map { id -> context.resources.getString(id) },
-                        onSelectionChanged = { viewModel.setFlavor(it) },
+                    onSelectionChanged = { viewModel.setFlavor(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }

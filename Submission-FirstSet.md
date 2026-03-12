@@ -44,7 +44,7 @@ the /images folder in the top-level repo.\
 
 |    **First Part 1 ${\color{green}-- todo}$**    |    **First Part 2 ${\color{green}-- todo}$**     | **First Part 3 ${\color{green}-- todo}$**    |    **First Part 4 ${\color{green}-- todo}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/placeholder.jpg) | ![cupcake part 1 - 2](./images/placeholder.jpg) | ![cupcake part 1 - 3](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) |
+| ![cupcake part 1 - 1](./images/cupcake_screen1.png) | ![cupcake part 1 - 2](./images/cupcake_screen2.png) | ![cupcake part 1 - 3](./images/cupcake_screen3.png) | ![cupcake part 1 - 4](./images/cupcake_screen4.png) | ![cupcake part 1 - 5](./images/cupcake_screen_sendSummary.png) | 
 
 
 

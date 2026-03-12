@@ -91,7 +91,11 @@ class OrderViewModel : ViewModel() {
         _uiState.update { currentState ->
             currentState.copy(
                 date = pickupDate,
-                price = calculatePrice(pickupDate = pickupDate)
+                price = calculatePrice(
+                    quantity = currentState.quantity,
+                    pickupDate = pickupDate,
+                    topping = currentState.topping
+                )
             )
         }
     }

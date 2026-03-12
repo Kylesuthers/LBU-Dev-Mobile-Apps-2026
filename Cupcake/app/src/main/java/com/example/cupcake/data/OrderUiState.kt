@@ -24,6 +24,8 @@ data class OrderUiState(
     val quantity: Int = 0,
     /** Flavor of the cupcakes in the order (such as "Chocolate", "Vanilla", etc..) */
     val flavor: String = "",
+    /** Topping of the cupcakes in the order (such as "Chocolate Drizzle", "Sprinkles", "Cherry", etc, default topping is "no topping"..) */
+    val topping: String = "No topping",
     /** Selected date for pickup (such as "Jan 1") */
     val date: String = "",
     /** Total price for the order */

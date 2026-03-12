@@ -145,3 +145,9 @@ fun CupcakeApp(
         }
     }
 }
+
+private fun cancelOrderAndNavigateToStart(
+    viewModel: OrderViewModel,
+    navController: NavHostController
+) {
+}

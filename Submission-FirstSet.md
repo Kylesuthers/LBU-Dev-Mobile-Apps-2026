@@ -33,7 +33,7 @@ the /images folder in the top-level repo.\
 
 ### Affirmations ###
 
-|     **First Part ${\color{blue}-- tCompleted}$**     |     **Extension ${\color{blue}-- Completed}$**      |
+|     **First Part ${\color{blue}-- Completed}$**     |     **Extension ${\color{blue}-- Completed}$**      |
 |:-----------------------------------------------:|:-----------------------------------------------:|
 | ![affirmation part 1](./images/affirmation_codelab_done.png) | ![affirmation part 2](./images/affirmation_toast_image_dialog.png) |
 
@@ -48,8 +48,8 @@ the /images folder in the top-level repo.\
 
 
 
-|    **Extension 1 ${\color{green}-- todo}$**    |    **Extension 2 ${\color{green}-- todo}$**     | **Extension 3 ${\color{green}-- todo}$**    |    **Extension 4 ${\color{green}-- todo}$**     | **Extension 5 ${\color{green}-- todo}$**     |
+|    **Extension 1 ${\color{blue}-- Complete}$**    |    **Extension 2 ${\color{blue}-- Complete}$**     | **Extension 3 ${\color{blue}-- Complete}$**    |    **Extension 4 ${\color{blue}-- Complete}$**     | **Extension 5 ${\color{blue}-- Complete}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:| :---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/placeholder.jpg) | ![cupcake part 1 - 2](./images/placeholder.jpg) | ![cupcake part 1 - 3](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) | ![cupcake part 1 - 4](./images/placeholder.jpg) |
+| ![cupcake part 1 - 1](./images/cupcake_screen_EX1) | ![cupcake part 1 - 2](./images/cupcake_screen_EX2) | ![cupcake part 1 - 3](./images/cupcake_screen_EX3 | ![cupcake part 1 - 4](./images/cupcake_screen_EX14) | ![cupcake part 1 - 4](./images/cupcake_screen_EX5) |
 
 ---

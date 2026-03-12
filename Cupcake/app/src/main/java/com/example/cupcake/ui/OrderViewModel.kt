@@ -67,6 +67,24 @@ class OrderViewModel : ViewModel() {
     }
 
     /**
+     * *Set the [selectedTopping] for this order's state.
+     * Only 1 topping can be selected for the whole order.
+     */
+    fun setTopping(selectedTopping: String) {
+        _uiState.update { currentState ->
+            currentState.copy(
+                topping = selectedTopping,
+                price = calculatePrice(
+                    quantity = currentState.quantity,
+                    topping = selectedTopping,
+                    pickupDate = currentState.date
+
+                )
+            )
+        }
+    }
+
+    /**
      * Set the [pickupDate] for this order's state and update the price
      */
     fun setDate(pickupDate: String) {
@@ -90,13 +108,27 @@ class OrderViewModel : ViewModel() {
      */
     private fun calculatePrice(
         quantity: Int = _uiState.value.quantity,
-        pickupDate: String = _uiState.value.date
+        pickupDate: String = _uiState.value.date,
+        topping: String = _uiState.value.topping
     ): String {
+
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
-        // If the user selected the first option (today) for pickup, add the surcharge
+
+        val toppingCost = when (topping) {
+            "No topping" -> 0.0
+            "Cherry" -> 0.30
+            "Chocolate Drizzle" -> 0.40
+            "Caramel Drizzle" -> 0.40
+            "Sprinkles" -> 0.20
+            else -> 0.0
+        }
+
+        calculatedPrice += quantity * toppingCost
+
         if (pickupOptions()[0] == pickupDate) {
             calculatedPrice += PRICE_FOR_SAME_DAY_PICKUP
         }
+
         val formattedPrice = NumberFormat.getCurrencyInstance().format(calculatedPrice)
         return formattedPrice
     }

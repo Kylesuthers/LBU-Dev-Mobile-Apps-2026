@@ -43,6 +43,13 @@ fun StudentApplication() {
 
 @Composable
 fun HomeScreen() {
+
+    val topics = listOf(
+        "activity_&_intent.json",
+        "jetpack_compose.json",
+        "kotlin.json",
+        "viewmodel_&_room.json"
+    )
     Column(
         modifier = Modifier.padding(16.dp)
     ) {

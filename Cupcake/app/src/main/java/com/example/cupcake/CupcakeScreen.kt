@@ -147,7 +147,7 @@ fun CupcakeApp(
                         cancelOrderAndNavigateToStart(viewModel, navController)
                     },
                     options = DataSource.toppings.map { id -> context.resources.getString(id) },
-                    onSelectionChanged = { viewModel.setFlavor(it) },
+                    onSelectionChanged = { viewModel.setTopping(it) },
                     modifier = Modifier.fillMaxHeight()
                 )
             }

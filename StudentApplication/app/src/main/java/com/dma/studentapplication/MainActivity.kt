@@ -38,6 +38,14 @@ fun StudentApplication() {
     }
 }
 
+@Composable
+fun homeScreen(){
+    }
+
+
+
+
+
 
 @Preview(showBackground = true,
     showSystemUi = true)

@@ -32,14 +32,12 @@ fun StudentApplication() {
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text = "My Student Application"
-        )
-    }
+        HomeScreen()
+        }
 }
 
 @Composable
-fun homeScreen(){
+fun HomeScreen(){
     }
 
 

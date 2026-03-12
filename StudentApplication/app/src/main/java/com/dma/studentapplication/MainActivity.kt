@@ -31,7 +31,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@@Composable
+@Composable
 fun StudentApplication() {
     Box(
         modifier = Modifier.fillMaxSize(),

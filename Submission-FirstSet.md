@@ -19,7 +19,7 @@ the /images folder in the top-level repo.\
 ---
 ### Woof ###
 
-|    **First Part LIGHT ${\color{blue}-- Completed}$**    |    **First Part DARK ${\color{blue}-- Completed}$**     |
+|    **First Part LIGHT ${\color{blue}-- Completed}$**    |    **First Part DARK ${\color{blue}-- Complete}$**    |
 |:---------------------------------------------:|:---------------------------------------------:|
 | ![woof part 1 - light](./images/woof_light_asCL.png) | ![woof part 1 - dark](./images/woof_dark_asCL.png) |
 

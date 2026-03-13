@@ -50,6 +50,6 @@ the /images folder in the top-level repo.\
 
 |    **Extension 1 ${\color{blue}-- Complete}$**    |    **Extension 2 ${\color{blue}-- Complete}$**     | **Extension 3 ${\color{blue}-- Complete}$**    |    **Extension 4 ${\color{blue}-- Complete}$**     | **Extension 5 ${\color{blue}-- Complete}$**     |
 |:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:|:---------------------------------------------:| :---------------------------------------------:|
-| ![cupcake part 1 - 1](./images/cupcake_screen_EX1) | ![cupcake part 1 - 2](./images/cupcake_screen_EX2) | ![cupcake part 1 - 3](./images/cupcake_screen_EX3 | ![cupcake part 1 - 4](./images/cupcake_screen_EX14) | ![cupcake part 1 - 4](./images/cupcake_screen_EX5) |
+| ![cupcake part 1 - 1](./images/cupcake_screen_EX1.png) | ![cupcake part 1 - 2](./images/cupcake_screen_EX2.png) | ![cupcake part 1 - 3](./images/cupcake_screen_EX3.png) | ![cupcake part 1 - 4](./images/cupcake_screen_EX4.png) | ![cupcake part 1 - 4](./images/cupcake_screen_EX5.png) |
 
 ---

@@ -64,7 +64,6 @@ fun StudentApplication() {
     ) {
         when (currentScreen) {
 
-            // HOME SCREEN
             AppScreen.HOME -> HomeScreen(
                 onTopicSelected = { topic ->
                     selectedTopic = topic
@@ -85,7 +84,6 @@ fun StudentApplication() {
                 }
             )
 
-            // QUIZ SCREEN
             AppScreen.QUIZ -> {
                 val currentQuestion = questions[questionNumber - 1]
 
@@ -97,7 +95,6 @@ fun StudentApplication() {
                 )
             }
 
-            // SUMMARY SCREEN
             AppScreen.SUMMARY -> SummaryScreen()
         }
     }
@@ -152,7 +149,6 @@ fun QuestionScreen(
     questionText: String,
     answers: List<String>
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -173,20 +169,16 @@ fun QuestionScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         answers.forEach { answer ->
-
             Button(
                 onClick = { },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = answer)
             }
-
             Spacer(modifier = Modifier.height(12.dp))
         }
-    }
 
         Spacer(modifier = Modifier.height(16.dp))
-
 
         Button(
             onClick = { /* Handle answer selection */ },
@@ -194,6 +186,7 @@ fun QuestionScreen(
         ) {
             Text(text = "Q 1")
         }
+
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
@@ -229,9 +222,8 @@ fun QuestionScreen(
         ) {
             Text(text = "Answer 4")
         }
-
-
     }
+}
 
 
 @Composable

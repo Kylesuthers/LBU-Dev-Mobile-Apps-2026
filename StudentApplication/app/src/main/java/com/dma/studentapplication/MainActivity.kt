@@ -39,6 +39,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
+import com.dma.studentapplication.model.AnswerResult
+
 
 class MainActivity : ComponentActivity() {
 
@@ -72,6 +74,7 @@ fun StudentApplication() {
     var questions by remember { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
 
+    val answerResults = remember { mutableStateOf(listOf<AnswerResult>()) }
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
 

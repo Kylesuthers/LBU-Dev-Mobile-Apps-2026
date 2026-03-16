@@ -4,10 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -16,8 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.material3.Button
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,12 +31,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
-
 
 class MainActivity : ComponentActivity() {
 
@@ -41,7 +47,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             StudentApplicationTheme(dynamicColor = false) {
-                StudentApplication()
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    StudentApplication()
+                }
             }
         }
     }
@@ -60,6 +71,7 @@ fun StudentApplication() {
     var questionNumber by rememberSaveable { mutableStateOf(1) }
     var questions by remember { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
+
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
 
@@ -99,7 +111,6 @@ fun StudentApplication() {
                     questionText = currentQuestion.questionText,
                     answers = currentQuestion.options,
                     onAnswerSelected = { selectedAnswerIndex ->
-
                         if (selectedAnswerIndex == currentQuestion.correctAnswerIndex) {
                             score++
                         }
@@ -112,8 +123,6 @@ fun StudentApplication() {
                     }
                 )
             }
-
-
 
             AppScreen.SUMMARY -> SummaryScreen(
                 score = score,
@@ -128,12 +137,100 @@ fun StudentApplication() {
     }
 }
 
+@Composable
+fun QuizScreenContainer(
+    content: @Composable ColumnScope.() -> Unit
+) {
 
+    val darkTheme = isSystemInDarkTheme()
 
+    val backgroundGradient = if (darkTheme) {
+        // DARK MODE → Pink → Black
+        Brush.verticalGradient(
+            colors = listOf(
+                MaterialTheme.colorScheme.secondary, // pink
+                MaterialTheme.colorScheme.background // black
+            )
+        )
+    } else {
+        // LIGHT MODE → Pink → Purple
+        Brush.verticalGradient(
+            colors = listOf(
+                MaterialTheme.colorScheme.secondary, // pink
+                MaterialTheme.colorScheme.primary // purple
+            )
+        )
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(backgroundGradient)
+            .padding(WindowInsets.statusBars.asPaddingValues())
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
+}
+
+@Composable
+fun QuizCard(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(
+                width = 2.dp,
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                shape = RoundedCornerShape(28.dp)
+            )
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        content = content
+    )
+}
+
+@Composable
+fun QuizPrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val buttonGradient = Brush.horizontalGradient(
+        colors = listOf(
+            MaterialTheme.colorScheme.primary,
+            MaterialTheme.colorScheme.secondary
+        )
+    )
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(64.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(buttonGradient)
+            .border(
+                width = 2.dp,
+                color = Color.White.copy(alpha = 0.35f),
+                shape = RoundedCornerShape(28.dp)
+            )
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = Color.White
+        )
+    }
+}
 
 @Composable
 fun HomeScreen(onTopicSelected: (String) -> Unit) {
-
     val topics = listOf(
         "Activity & Intent",
         "Jetpack Compose",
@@ -141,33 +238,36 @@ fun HomeScreen(onTopicSelected: (String) -> Unit) {
         "ViewModel & Room"
     )
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = "Quiz Topics"
-        )
-
-        Spacer(modifier = Modifier.height(4.dp))
+    QuizScreenContainer {
+        Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Choose a topic to start your quiz"
+            text = "Quiz Topics",
+            style = MaterialTheme.typography.headlineLarge,
+            color = Color.White
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        topics.forEach { topic ->
-            Button(
-                onClick = { onTopicSelected(topic) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = topic)
+        Text(
+            text = "Choose a topic to start your quiz",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        QuizCard {
+            topics.forEachIndexed { index, topic ->
+                QuizPrimaryButton(
+                    text = topic,
+                    onClick = { onTopicSelected(topic) }
+                )
+
+                if (index != topics.lastIndex) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                }
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }
@@ -180,49 +280,44 @@ fun QuestionScreen(
     answers: List<String>,
     onAnswerSelected: (Int) -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(WindowInsets.statusBars.asPaddingValues())
-            .padding(16.dp)
-            .padding(top = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
+    QuizScreenContainer {
+        Spacer(modifier = Modifier.height(12.dp))
 
-        Text(text = topic)
+        Text(
+            text = topic,
+            style = MaterialTheme.typography.titleLarge,
+            color = Color.White
+        )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        Text(text = "Question $questionNumber of 10")
+        Text(
+            text = "Question $questionNumber of 10",
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(text = questionText)
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        answers.forEachIndexed { index, answer ->
-            Button(
-                onClick = { onAnswerSelected(index) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = answer)
-            }
-            Spacer(modifier = Modifier.height(12.dp))
+        QuizCard {
+            Text(
+                text = questionText,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
         }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp),
-            horizontalArrangement = Arrangement.End
-        ) {
+        Spacer(modifier = Modifier.height(24.dp))
 
+        answers.forEachIndexed { index, answer ->
+            QuizPrimaryButton(
+                text = answer,
+                onClick = { onAnswerSelected(index) }
+            )
+            Spacer(modifier = Modifier.height(14.dp))
         }
     }
 }
-
-
 
 @Composable
 fun SummaryScreen(
@@ -230,48 +325,51 @@ fun SummaryScreen(
     totalQuestions: Int,
     onRetakeQuiz: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(WindowInsets.statusBars.asPaddingValues())
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = "Quiz Summary")
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(text = "You scored $score out of $totalQuestions")
-
+    QuizScreenContainer {
         Spacer(modifier = Modifier.height(32.dp))
 
-        Button(
-            onClick = onRetakeQuiz,
-            modifier = Modifier.height(48.dp)
-        ) {
-            Text("Retake Quiz")
+        Text(
+            text = "Quiz Summary",
+            style = MaterialTheme.typography.headlineLarge,
+            color = Color.White
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        QuizCard {
+            Text(
+                text = "You scored",
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = "$score out of $totalQuestions",
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        QuizPrimaryButton(
+            text = "Retake Quiz",
+            onClick = onRetakeQuiz
+        )
     }
 }
 
-
-
-
-
-
-
 @Composable
-fun QuizTopics(){
+fun QuizTopics() {
     Text(text = "Quiz Topics")
 }
-
-
-
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun StudentApplicationPreview() {
-    StudentApplicationTheme {
+    StudentApplicationTheme(dynamicColor = false) {
         StudentApplication()
     }
 }
@@ -279,7 +377,7 @@ fun StudentApplicationPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun QuestionScreenPreview() {
-    StudentApplicationTheme {
+    StudentApplicationTheme(dynamicColor = true) {
         QuestionScreen(
             topic = "Jetpack Compose",
             questionNumber = 1,
@@ -290,24 +388,19 @@ fun QuestionScreenPreview() {
                 "A network library",
                 "A build tool"
             ),
-            onAnswerSelected = { }
+            onAnswerSelected = {}
         )
     }
 }
 
-
-    @Preview(showBackground = true, showSystemUi = true)
-            @Composable
-            fun SummaryScreenPreview() {
-                StudentApplicationTheme {
-                    SummaryScreen(
-                        score = 7,
-                        totalQuestions = 10,
-                        onRetakeQuiz = {}
-                    )
-                }
-            }
-
-
-
-
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun SummaryScreenPreview() {
+    StudentApplicationTheme(dynamicColor = false) {
+        SummaryScreen(
+            score = 7,
+            totalQuestions = 10,
+            onRetakeQuiz = {}
+        )
+    }
+}

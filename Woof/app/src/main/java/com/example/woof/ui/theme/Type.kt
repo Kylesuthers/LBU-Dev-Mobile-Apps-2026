@@ -16,7 +16,12 @@
 package com.example.woof.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import com.example.woof.R
 
-// Set of Material typography styles to start with
+val AbrilFatface = FontFamily(
+    Font(R.font.abril_fatface_regular)
+)
 val Typography = Typography(
 )

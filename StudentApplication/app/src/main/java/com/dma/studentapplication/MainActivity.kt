@@ -113,7 +113,14 @@ fun StudentApplication() {
                 )
             }
 
-            AppScreen.SUMMARY -> SummaryScreen(score = score, total = 10)
+            AppScreen.SUMMARY -> SummaryScreen(
+                onRetakeQuiz = {
+                    currentScreenName = AppScreen.HOME.name
+                    questionNumber = 1
+                    score = 0
+                }
+            )
+
         }
     }
 }

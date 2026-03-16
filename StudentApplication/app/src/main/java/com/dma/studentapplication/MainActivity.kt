@@ -115,7 +115,7 @@ fun StudentApplication() {
 
             AppScreen.SUMMARY -> SummaryScreen(
                 score = score,
-                totalQuestions = questions.size,
+                totalQuestions = 10,
                 onRetakeQuiz = {
                     currentScreenName = AppScreen.HOME.name
                     questionNumber = 1
@@ -231,6 +231,7 @@ fun SummaryScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .padding(WindowInsets.statusBars.asPaddingValues())
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

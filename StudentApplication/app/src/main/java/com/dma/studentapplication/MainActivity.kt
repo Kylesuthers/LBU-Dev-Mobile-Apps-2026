@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -60,10 +61,13 @@ fun HomeScreen() {
     ) {
 
         Text(
-            text = "Quiz Topics"
-        )
+            text = "Quiz Topics",
+            style = MaterialTheme.typography.headlineLarge
+            )
+
         Text(
-            text = "Select a topic to start the quiz"
+            text = "Select a topic to start the quiz",
+            style = MaterialTheme.typography.headlineMedium
         )
 
         Spacer(modifier = Modifier.height(16.dp))

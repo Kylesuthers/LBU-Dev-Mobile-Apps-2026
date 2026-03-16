@@ -221,7 +221,11 @@ fun QuestionScreen(
 
 
 @Composable
-fun SummaryScreen(onRetakeQuiz: () -> Unit) {
+fun SummaryScreen(
+    score: Int,
+    totalQuestions: Int,
+    onRetakeQuiz: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -232,7 +236,7 @@ fun SummaryScreen(onRetakeQuiz: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "Your results will appear here.")
+        Text(text = "You scored $score out of $totalQuestions")
 
         Spacer(modifier = Modifier.height(32.dp))
 
@@ -244,6 +248,7 @@ fun SummaryScreen(onRetakeQuiz: () -> Unit) {
         }
     }
 }
+
 
 
 

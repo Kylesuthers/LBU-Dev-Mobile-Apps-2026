@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,16 +53,31 @@ fun HomeScreen() {
         "viewmodel_&_room.json"
     )
     Column(
-        modifier = Modifier.padding(16.dp)
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text(
             text = "Quiz Topics"
         )
+
         Spacer(modifier = Modifier.height(16.dp))
 
+        topics.forEach { topic ->
+            Button(
+                onClick = { },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = topic)
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
     }
 }
+
 
 @Composable
 fun QuizTopics(){
@@ -78,3 +95,4 @@ fun StudentApplicationPreview() {
         StudentApplication()
     }
 }
+

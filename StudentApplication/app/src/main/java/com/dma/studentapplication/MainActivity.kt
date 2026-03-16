@@ -26,6 +26,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
+import com.dma.studentapplication.utils.QuestionLoader
 
 
 class MainActivity : ComponentActivity() {
@@ -52,9 +53,9 @@ fun StudentApplication() {
     var currentScreenName by rememberSaveable { mutableStateOf(AppScreen.HOME.name) }
     var selectedTopic by rememberSaveable { mutableStateOf("") }
     var questionNumber by rememberSaveable { mutableStateOf(1) }
-    var questions by rememberSaveable { mutableStateOf(listOf<Question>()) }
-    val context = LocalContext.current
+    var questions by rememberSaveable { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
 
+    val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
 
     Box(
@@ -62,17 +63,46 @@ fun StudentApplication() {
         contentAlignment = Alignment.Center
     ) {
         when (currentScreen) {
+
+            // HOME SCREEN
             AppScreen.HOME -> HomeScreen(
                 onTopicSelected = { topic ->
                     selectedTopic = topic
+                    questionNumber = 1
+
+                    val fileName = when (topic) {
+                        "Activity & Intent" -> "activity_&_intent.json"
+                        "Jetpack Compose" -> "jetpack_compose.json"
+                        "Kotlin" -> "kotlin.json"
+                        "ViewModel & Room" -> "viewmodel_&_room.json"
+                        else -> ""
+                    }
+
+                    val loader = QuestionLoader()
+                    questions = loader.loadQuestionsFromAssets(context, fileName).questions
+
                     currentScreenName = AppScreen.QUIZ.name
                 }
             )
-            AppScreen.QUIZ -> QuestionScreen(topic = selectedTopic)
-            AppScreen.SUMMARY -> Text(text = "Summary Screen")
+
+            // QUIZ SCREEN
+            AppScreen.QUIZ -> {
+                val currentQuestion = questions[questionNumber - 1]
+
+                QuestionScreen(
+                    topic = selectedTopic,
+                    questionNumber = questionNumber,
+                    questionText = currentQuestion.questionText,
+                    answers = currentQuestion.options
+                )
+            }
+
+            // SUMMARY SCREEN
+            AppScreen.SUMMARY -> SummaryScreen()
         }
     }
 }
+
 
 @Composable
 fun HomeScreen(onTopicSelected: (String) -> Unit) {

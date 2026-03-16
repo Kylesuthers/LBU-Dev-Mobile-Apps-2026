@@ -63,7 +63,7 @@ fun StudentApplication() {
                     currentScreenName = AppScreen.QUIZ.name
                 }
             )
-            AppScreen.QUIZ -> Text(text = "Quiz Screen")
+            AppScreen.QUIZ -> QuestionScreen(topic = selectedTopic)
             AppScreen.SUMMARY -> Text(text = "Summary Screen")
         }
     }
@@ -133,10 +133,59 @@ fun QuestionScreen(topic: String) {
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
-            text = "Question text will appear here"
+            text = "Question text goes here"
         )
+
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+
+        Button(
+            onClick = { /* Handle answer selection */ },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Q 1")
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Answer 1")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Answer 2")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Answer 3")
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = { },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = "Answer 4")
+        }
+
+
     }
 }
+
 
 @Composable
 fun SummaryScreen() {

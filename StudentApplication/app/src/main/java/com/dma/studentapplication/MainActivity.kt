@@ -272,7 +272,8 @@ fun QuestionScreenPreview() {
 @Composable
 fun SummaryScreenPreview() {
     StudentApplicationTheme {
-        SummaryScreen()
+        SummaryScreen(score = 6, total = 10)
     }
 }
+
 

@@ -70,36 +70,36 @@ fun StudentApplication() {
 }
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onTopicSelected: (String) -> Unit) {
 
     val topics = listOf(
         "Activity & Intent",
         "Jetpack Compose",
         "Kotlin",
-        "Viewmodel & room"
+        "ViewModel & Room"
     )
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(
+            text = "Quiz Topics"
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "Quiz Topics",
-            style = MaterialTheme.typography.headlineLarge
-            )
-
-        Text(
-            text = "Select a topic to start the quiz",
-            style = MaterialTheme.typography.headlineMedium
+            text = "Choose a topic to start your quiz"
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
         topics.forEach { topic ->
             Button(
-                onClick = { },
+                onClick = { onTopicSelected(topic) },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = topic)

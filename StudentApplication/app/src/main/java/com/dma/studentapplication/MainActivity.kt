@@ -110,6 +110,52 @@ fun HomeScreen(onTopicSelected: (String) -> Unit) {
     }
 }
 
+@Composable
+fun QuestionScreen(topic: String) {
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            text = topic
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = "Question 1 of 10"
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = "Question text will appear here"
+        )
+    }
+}
+
+@Composable
+fun SummaryScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = "Quiz Summary")
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(text = "Your results will appear here.")
+    }
+}
+
+
+
 
 @Composable
 fun QuizTopics(){
@@ -119,12 +165,27 @@ fun QuizTopics(){
 
 
 
-@Preview(showBackground = true,
-    showSystemUi = true)
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun StudentApplicationPreview() {
     StudentApplicationTheme {
         StudentApplication()
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun QuestionScreenPreview() {
+    StudentApplicationTheme {
+        QuestionScreen(topic = "Jetpack Compose")
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun SummaryScreenPreview() {
+    StudentApplicationTheme {
+        SummaryScreen()
     }
 }
 

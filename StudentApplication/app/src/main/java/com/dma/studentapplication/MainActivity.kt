@@ -8,9 +8,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -43,6 +45,10 @@ import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
 import com.dma.studentapplication.model.AnswerResult
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 
 
 class MainActivity : ComponentActivity() {
@@ -149,6 +155,7 @@ fun StudentApplication() {
                     currentScreenName = AppScreen.HOME.name
                     questionNumber = 1
                     score = 0
+                    answerResults.clear()
                 }
             )
         }
@@ -345,7 +352,7 @@ fun SummaryScreen(
     onRetakeQuiz: () -> Unit
 ) {
     QuizScreenContainer {
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
         Text(
             text = "Quiz Summary",
@@ -353,14 +360,8 @@ fun SummaryScreen(
             color = Color.White
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
-        LazyColumn(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            items(answerResults) { result ->
-                Text(text = result.questionText)
-            }
-        }
+        Spacer(modifier = Modifier.height(20.dp))
+
         QuizCard {
             Text(
                 text = "You scored",
@@ -377,12 +378,113 @@ fun SummaryScreen(
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+
+            Text(
+                text = "✓ Correct",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Text(
+                text = "✗ Incorrect",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.secondary
+            )
+        }
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            itemsIndexed(answerResults) { index, result ->
+                SummaryAnswerCard(
+                    questionNumber = index + 1,
+                    result = result
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
 
         QuizPrimaryButton(
             text = "Restart Quiz",
             onClick = onRetakeQuiz
         )
+    }
+}
+
+@Composable
+fun SummaryAnswerCard(
+    questionNumber: Int,
+    result: AnswerResult
+) {
+    val borderColor = if (result.isCorrect) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.secondary
+    }
+
+    val labelText = if (result.isCorrect) "Correct" else "Incorrect"
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = androidx.compose.foundation.BorderStroke(2.dp, borderColor)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = "Question $questionNumber",
+                style = MaterialTheme.typography.labelLarge,
+                color = borderColor
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = labelText,
+                style = MaterialTheme.typography.titleMedium,
+                color = borderColor
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = result.questionText,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Text(
+                text = "Your answer: ${result.userAnswer}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            if (!result.isCorrect) {
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = "Correct answer: ${result.correctAnswer}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = borderColor
+                )
+            }
+        }
     }
 }
 
@@ -421,11 +523,26 @@ fun QuestionScreenPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun SummaryScreenPreview() {
-    StudentApplicationTheme(dynamicColor = false) {
+    StudentApplicationTheme(dynamicColor = true) {
         SummaryScreen(
             score = 7,
             totalQuestions = 10,
+            answerResults = listOf(
+                AnswerResult(
+                    questionText = "What is Jetpack Compose?",
+                    userAnswer = "A UI toolkit",
+                    correctAnswer = "A UI toolkit",
+                    isCorrect = true
+                ),
+                AnswerResult(
+                    questionText = "What does Room do?",
+                    userAnswer = "Network requests",
+                    correctAnswer = "Local database storage",
+                    isCorrect = false
+                )
+            ),
             onRetakeQuiz = {}
         )
     }
 }
+

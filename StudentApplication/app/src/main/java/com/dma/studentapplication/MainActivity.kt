@@ -54,7 +54,7 @@ fun StudentApplication() {
     var selectedTopic by rememberSaveable { mutableStateOf("") }
     var questionNumber by rememberSaveable { mutableStateOf(1) }
     var questions by rememberSaveable { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
-
+    var score by rememberSaveable { mutableStateOf(0) }
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
 
@@ -68,6 +68,7 @@ fun StudentApplication() {
                 onTopicSelected = { topic ->
                     selectedTopic = topic
                     questionNumber = 1
+                    score = 0
 
                     val fileName = when (topic) {
                         "Activity & Intent" -> "activity_&_intent.json"

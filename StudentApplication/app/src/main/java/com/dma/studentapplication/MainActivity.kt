@@ -15,6 +15,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,13 +38,25 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+enum class AppScreen {
+    HOME,
+    QUIZ,
+    SUMMARY
+}
+
 @Composable
 fun StudentApplication() {
+    var currentScreen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
+
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        HomeScreen()
+        when (currentScreen) {
+            AppScreen.HOME -> HomeScreen()
+            AppScreen.QUIZ -> Text(text = "Quiz Screen")
+            AppScreen.SUMMARY -> Text(text = "Summary Screen")
+        }
     }
 }
 

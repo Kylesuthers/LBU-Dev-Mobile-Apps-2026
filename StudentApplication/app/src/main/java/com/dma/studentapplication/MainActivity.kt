@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,14 +44,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.dma.studentapplication.model.AnswerResult
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
-import com.dma.studentapplication.model.AnswerResult
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-
 
 class MainActivity : ComponentActivity() {
 
@@ -99,6 +96,7 @@ fun StudentApplication() {
                     questionNumber = 1
                     score = 0
                     answerResults.clear()
+
                     val fileName = when (topic) {
                         "Activity & Intent" -> "activity_&_intent.json"
                         "Jetpack Compose" -> "jetpack_compose.json"
@@ -126,9 +124,11 @@ fun StudentApplication() {
                         val selectedAnswerText = currentQuestion.options[selectedAnswerIndex]
                         val correctAnswerText = currentQuestion.options[currentQuestion.correctAnswerIndex]
                         val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
+
                         if (isCorrect) {
                             score++
-                            }
+                        }
+
                         answerResults.add(
                             AnswerResult(
                                 questionText = currentQuestion.questionText,
@@ -166,23 +166,20 @@ fun StudentApplication() {
 fun QuizScreenContainer(
     content: @Composable ColumnScope.() -> Unit
 ) {
-
     val darkTheme = isSystemInDarkTheme()
 
     val backgroundGradient = if (darkTheme) {
-        // DARK MODE → Pink → Black
         Brush.verticalGradient(
             colors = listOf(
-                MaterialTheme.colorScheme.secondary, // pink
-                MaterialTheme.colorScheme.background // black
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.background
             )
         )
     } else {
-        // LIGHT MODE → Pink → Purple
         Brush.verticalGradient(
             colors = listOf(
-                MaterialTheme.colorScheme.secondary, // pink
-                MaterialTheme.colorScheme.primary // purple
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.primary
             )
         )
     }
@@ -365,37 +362,41 @@ fun SummaryScreen(
         QuizCard {
             Text(
                 text = "You scored",
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = "$score out of $totalQuestions",
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.primary
             )
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Text(
+                    text = "✓ Correct",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                Text(
+                    text = "✗ Incorrect",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
-        ) {
 
-            Text(
-                text = "✓ Correct",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            Text(
-                text = "✗ Incorrect",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.secondary
-            )
-        }
+        Spacer(modifier = Modifier.height(14.dp))
 
         LazyColumn(
             modifier = Modifier
@@ -408,7 +409,7 @@ fun SummaryScreen(
                     questionNumber = index + 1,
                     result = result
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(8.dp))
             }
         }
 
@@ -504,7 +505,7 @@ fun StudentApplicationPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun QuestionScreenPreview() {
-    StudentApplicationTheme(dynamicColor = true) {
+    StudentApplicationTheme(dynamicColor = false) {
         QuestionScreen(
             topic = "Jetpack Compose",
             questionNumber = 1,
@@ -523,7 +524,7 @@ fun QuestionScreenPreview() {
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun SummaryScreenPreview() {
-    StudentApplicationTheme(dynamicColor = true) {
+    StudentApplicationTheme(dynamicColor = false) {
         SummaryScreen(
             score = 7,
             totalQuestions = 10,
@@ -545,4 +546,3 @@ fun SummaryScreenPreview() {
         )
     }
 }
-

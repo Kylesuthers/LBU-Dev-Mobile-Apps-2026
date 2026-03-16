@@ -102,7 +102,8 @@ fun DogItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(dimensionResource(id = R.dimen.padding_small))
+                .padding(dimensionResource(id = R.dimen.padding_small)),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             DogIcon(dog.imageResourceId)
             DogInformation(dog.name, dog.age)

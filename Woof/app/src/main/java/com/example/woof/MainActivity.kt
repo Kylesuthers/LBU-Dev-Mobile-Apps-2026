@@ -130,6 +130,12 @@ fun DogIcon(
     )
 }
 
+@Composable
+fun WoofTopAppBar(modifier: Modifier = Modifier) {
+    
+
+}
+
 /**
  * Composable that displays a dog's name and age.
  *

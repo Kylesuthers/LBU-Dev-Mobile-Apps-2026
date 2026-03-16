@@ -113,6 +113,8 @@ fun StudentApplication() {
                 )
             }
 
+
+
             AppScreen.SUMMARY -> SummaryScreen(
                 score = score,
                 totalQuestions = 10,

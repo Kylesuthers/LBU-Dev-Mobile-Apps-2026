@@ -2,18 +2,20 @@ package com.dma.studentapplication.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light Mode
-val QuizPurple = Color(0xFF7C4DFF)
-val QuizPink = Color(0xFFFF4081)
-val QuizBlue = Color(0xFF448AFF)
-val QuizBackgroundLight = Color(0xFFF7F7FF)
-val QuizSurfaceLight = Color(0xFFFFFFFF)
-val QuizTextLight = Color(0xFF1C1B1F)
+// Light mode
+val QuizPurple = Color(0xFF8B5CF6)
+val QuizPink = Color(0xFFFF5FA2)
+val QuizBlue = Color(0xFF6C63FF)
 
-// Dark Mode
-val QuizPurpleDark = Color(0xFFB388FF)
-val QuizPinkDark = Color(0xFFFF80AB)
-val QuizBlueDark = Color(0xFF82B1FF)
-val QuizBackgroundDark = Color(0xFF121212)
-val QuizSurfaceDark = Color(0xFF1E1E1E)
-val QuizTextDark = Color(0xFFE6E1E5)
+val QuizBackgroundLight = Color(0xFFFFF7FB)
+val QuizSurfaceLight = Color(0xFFFFF3F8)
+val QuizTextLight = Color(0xFF3B1E54)
+
+// Dark mode
+val QuizPurpleDark = Color(0xFFB794F4)
+val QuizPinkDark = Color(0xFFFF8CC8)
+val QuizBlueDark = Color(0xFF9F7AEA)
+
+val QuizBackgroundDark = Color(0xFF1E1230)
+val QuizSurfaceDark = Color(0xFF2A1B3D)
+val QuizTextDark = Color(0xFFF8EFFF)

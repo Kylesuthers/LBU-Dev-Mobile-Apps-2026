@@ -47,10 +47,10 @@ fun StudentApplication() {
 fun HomeScreen() {
 
     val topics = listOf(
-        "activity_&_intent.json",
-        "jetpack_compose.json",
-        "kotlin.json",
-        "viewmodel_&_room.json"
+        "Activity & Intent",
+        "Jetpack Compose",
+        "Kotlin",
+        "Viewmodel & room"
     )
     Column(
         modifier = Modifier
@@ -61,6 +61,9 @@ fun HomeScreen() {
 
         Text(
             text = "Quiz Topics"
+        )
+        Text(
+            text = "Select a topic to start the quiz"
         )
 
         Spacer(modifier = Modifier.height(16.dp))

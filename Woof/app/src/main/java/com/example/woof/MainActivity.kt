@@ -138,8 +138,13 @@ fun DogIcon(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WoofTopAppBar(modifier: Modifier = Modifier) {
+fun WoofTopAppBar(modifier: Modifier = Modifier){
     CenterAlignedTopAppBar(
+        title = {
+            Row() {
+
+            }
+        },
         modifier = modifier
     )
 }

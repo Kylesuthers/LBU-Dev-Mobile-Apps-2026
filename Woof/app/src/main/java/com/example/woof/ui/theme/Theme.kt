@@ -112,7 +112,7 @@ fun WoofTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         shapes = Shapes,
-        typography = Typography,
+        typography = if (darkTheme) DarkTypography else LightTypography,
         content = content
     )
 }

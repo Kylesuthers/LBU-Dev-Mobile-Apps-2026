@@ -4,8 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -92,7 +94,19 @@ fun StudentApplication() {
                     topic = selectedTopic,
                     questionNumber = questionNumber,
                     questionText = currentQuestion.questionText,
-                    answers = currentQuestion.options
+                    answers = currentQuestion.options,
+                    onAnswerSelected = { selectedAnswerIndex ->
+
+                        if (selectedAnswerIndex == currentQuestion.correctAnswerIndex) {
+                            score++
+                        }
+
+                        if (questionNumber < questions.size) {
+                            questionNumber++
+                        } else {
+                            currentScreenName = AppScreen.SUMMARY.name
+                        }
+                    }
                 )
             }
 
@@ -100,6 +114,7 @@ fun StudentApplication() {
         }
     }
 }
+
 
 
 @Composable
@@ -148,7 +163,8 @@ fun QuestionScreen(
     topic: String,
     questionNumber: Int,
     questionText: String,
-    answers: List<String>
+    answers: List<String>,
+    onAnswerSelected: (Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -178,56 +194,33 @@ fun QuestionScreen(
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = { /* Handle answer selection */ },
-            modifier = Modifier.fillMaxWidth()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp),
+            horizontalArrangement = Arrangement.End
         ) {
-            Text(text = "Q 1")
-        }
+            Button(
+                onClick = { onAnswerSelected(-2) }, // previous
+                modifier = Modifier
+                    .height(40.dp)
+                    .padding(end = 8.dp)
+            ) {
+                Text("Previous")
+            }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = "Answer 1")
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = "Answer 2")
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = "Answer 3")
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Button(
-            onClick = { },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(text = "Answer 4")
+            Button(
+                onClick = { onAnswerSelected(-1) }, // next
+                modifier = Modifier.height(40.dp)
+            ) {
+                Text("Next")
+            }
         }
     }
-}
 
 
-@Composable
+
+        @Composable
 fun SummaryScreen() {
     Column(
         modifier = Modifier
@@ -275,10 +268,12 @@ fun QuestionScreenPreview() {
                 "A database",
                 "A network library",
                 "A build tool"
-            )
+            ),
+            onAnswerSelected = { }
         )
     }
 }
+
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable

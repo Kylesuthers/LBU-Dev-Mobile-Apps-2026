@@ -98,6 +98,7 @@ fun DogItem(
             DogInformation(dog.name, dog.age)
         }
     }
+}
 
 /**
  * Composable that displays a photo of a dog.
@@ -150,6 +151,7 @@ fun DogInformation(
 /**
  * Composable that displays what the UI of the app looks like in light theme in the design tab.
  */
+
 @Preview
 @Composable
 fun WoofPreview() {

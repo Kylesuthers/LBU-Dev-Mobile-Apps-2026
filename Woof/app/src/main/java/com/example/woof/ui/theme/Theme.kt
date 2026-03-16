@@ -15,7 +15,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.view.WindowCompat
+import com.example.woof.WoofApp
 
 private val LightColors = lightColorScheme(
     primary = md_theme_light_primary,
@@ -134,3 +136,4 @@ private fun setUpEdgeToEdge(view: View, darkTheme: Boolean) {
     controller.isAppearanceLightStatusBars = !darkTheme
     controller.isAppearanceLightNavigationBars = !darkTheme
 }
+

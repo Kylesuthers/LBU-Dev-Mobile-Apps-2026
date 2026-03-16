@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -352,7 +354,13 @@ fun SummaryScreen(
         )
 
         Spacer(modifier = Modifier.height(24.dp))
-
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            items(answerResults) { result ->
+                Text(text = result.questionText)
+            }
+        }
         QuizCard {
             Text(
                 text = "You scored",

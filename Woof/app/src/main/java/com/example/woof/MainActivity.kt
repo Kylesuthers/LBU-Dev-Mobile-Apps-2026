@@ -68,7 +68,11 @@ class MainActivity : ComponentActivity() {
  */
 @Composable
 fun WoofApp() {
-    Scaffold { it ->
+    Scaffold(
+        topBar = {
+            WoofTopAppBar()
+        }
+    ) { it ->
         LazyColumn(contentPadding = it) {
             items(dogs) {
                 DogItem(
@@ -132,7 +136,7 @@ fun DogIcon(
 
 @Composable
 fun WoofTopAppBar(modifier: Modifier = Modifier) {
-    
+
 
 }
 

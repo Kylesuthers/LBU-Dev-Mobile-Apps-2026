@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -46,14 +47,22 @@ enum class AppScreen {
 
 @Composable
 fun StudentApplication() {
-    var currentScreen by rememberSaveable { mutableStateOf(AppScreen.HOME) }
+    var currentScreenName by rememberSaveable { mutableStateOf(AppScreen.HOME.name) }
+    var selectedTopic by rememberSaveable { mutableStateOf("") }
+
+    val currentScreen = AppScreen.valueOf(currentScreenName)
 
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         when (currentScreen) {
-            AppScreen.HOME -> HomeScreen()
+            AppScreen.HOME -> HomeScreen(
+                onTopicSelected = { topic ->
+                    selectedTopic = topic
+                    currentScreenName = AppScreen.QUIZ.name
+                }
+            )
             AppScreen.QUIZ -> Text(text = "Quiz Screen")
             AppScreen.SUMMARY -> Text(text = "Summary Screen")
         }

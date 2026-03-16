@@ -9,10 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -55,7 +58,7 @@ fun StudentApplication() {
     var currentScreenName by rememberSaveable { mutableStateOf(AppScreen.HOME.name) }
     var selectedTopic by rememberSaveable { mutableStateOf("") }
     var questionNumber by rememberSaveable { mutableStateOf(1) }
-    var questions by rememberSaveable { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
+    var questions by remember { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
@@ -101,7 +104,7 @@ fun StudentApplication() {
                             score++
                         }
 
-                        if (questionNumber < questions.size) {
+                        if (questionNumber < 10) {
                             questionNumber++
                         } else {
                             currentScreenName = AppScreen.SUMMARY.name
@@ -169,7 +172,9 @@ fun QuestionScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(WindowInsets.statusBars.asPaddingValues())
+            .padding(16.dp)
+            .padding(top = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
@@ -200,23 +205,10 @@ fun QuestionScreen(
                 .padding(top = 16.dp),
             horizontalArrangement = Arrangement.End
         ) {
-            Button(
-                onClick = { onAnswerSelected(-2) }, // previous
-                modifier = Modifier
-                    .height(40.dp)
-                    .padding(end = 8.dp)
-            ) {
-                Text("Previous")
-            }
 
-            Button(
-                onClick = { onAnswerSelected(-1) }, // next
-                modifier = Modifier.height(40.dp)
-            ) {
-                Text("Next")
-            }
         }
     }
+}
 
 
 

@@ -22,9 +22,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
+
 
 class MainActivity : ComponentActivity() {
 
@@ -49,6 +51,9 @@ enum class AppScreen {
 fun StudentApplication() {
     var currentScreenName by rememberSaveable { mutableStateOf(AppScreen.HOME.name) }
     var selectedTopic by rememberSaveable { mutableStateOf("") }
+    var questionNumber by rememberSaveable { mutableStateOf(1) }
+    var questions by rememberSaveable { mutableStateOf(listOf<Question>()) }
+    val context = LocalContext.current
 
     val currentScreen = AppScreen.valueOf(currentScreenName)
 
@@ -238,7 +243,17 @@ fun StudentApplicationPreview() {
 @Composable
 fun QuestionScreenPreview() {
     StudentApplicationTheme {
-        QuestionScreen(topic = "Jetpack Compose")
+        QuestionScreen(
+            topic = "Jetpack Compose",
+            questionNumber = 1,
+            questionText = "What is Jetpack Compose?",
+            answers = listOf(
+                "A UI toolkit",
+                "A database",
+                "A network library",
+                "A build tool"
+            )
+        )
     }
 }
 

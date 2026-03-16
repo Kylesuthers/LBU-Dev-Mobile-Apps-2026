@@ -115,6 +115,9 @@ fun StudentApplication() {
                     questionText = currentQuestion.questionText,
                     answers = currentQuestion.options,
                     onAnswerSelected = { selectedAnswerIndex ->
+                        val selectedAnswerText = currentQuestion.options[selectedAnswerIndex]
+                        val correctAnswerText = currentQuestion.options[currentQuestion.correctAnswerIndex]
+                        val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
                         if (selectedAnswerIndex == currentQuestion.correctAnswerIndex) {
                             score++
                         }

@@ -355,7 +355,7 @@ fun SummaryScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         QuizPrimaryButton(
-            text = "Retake Quiz",
+            text = "Restart Quiz",
             onClick = onRetakeQuiz
         )
     }

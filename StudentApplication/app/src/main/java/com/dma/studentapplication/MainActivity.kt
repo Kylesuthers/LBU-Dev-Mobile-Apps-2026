@@ -25,6 +25,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,7 +75,7 @@ fun StudentApplication() {
     var questions by remember { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
 
-    val answerResults = remember { mutableStateOf(listOf<AnswerResult>()) }
+    val answerResults = remember { mutableStateListOf<AnswerResult>() }
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
 
@@ -89,7 +90,7 @@ fun StudentApplication() {
                     selectedTopic = topic
                     questionNumber = 1
                     score = 0
-
+                    answerResults.clear()
                     val fileName = when (topic) {
                         "Activity & Intent" -> "activity_&_intent.json"
                         "Jetpack Compose" -> "jetpack_compose.json"

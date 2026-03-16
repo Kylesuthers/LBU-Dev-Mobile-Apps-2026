@@ -9,6 +9,3 @@ data class AnswerResult(
     val correctAnswer: String,
     val isCorrect: Boolean
 )
-
-
-)

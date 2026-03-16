@@ -118,9 +118,17 @@ fun StudentApplication() {
                         val selectedAnswerText = currentQuestion.options[selectedAnswerIndex]
                         val correctAnswerText = currentQuestion.options[currentQuestion.correctAnswerIndex]
                         val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
-                        if (selectedAnswerIndex == currentQuestion.correctAnswerIndex) {
+                        if (isCorrect) {
                             score++
-                        }
+                            }
+                        answerResults.add(
+                            AnswerResult(
+                                questionText = currentQuestion.questionText,
+                                userAnswer = selectedAnswerText,
+                                correctAnswer = correctAnswerText,
+                                isCorrect = isCorrect
+                            )
+                        )
 
                         if (questionNumber < 10) {
                             questionNumber++

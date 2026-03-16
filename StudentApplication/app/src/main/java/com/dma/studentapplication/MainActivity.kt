@@ -114,6 +114,8 @@ fun StudentApplication() {
             }
 
             AppScreen.SUMMARY -> SummaryScreen(
+                score = score,
+                totalQuestions = questions.size,
                 onRetakeQuiz = {
                     currentScreenName = AppScreen.HOME.name
                     questionNumber = 1
@@ -121,9 +123,6 @@ fun StudentApplication() {
                 }
             )
 
-        }
-    }
-}
 
 
 
@@ -291,13 +290,18 @@ fun QuestionScreenPreview() {
 }
 
 
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun SummaryScreenPreview() {
-    StudentApplicationTheme {
-        SummaryScreen(onRetakeQuiz = {})
-    }
-}
+    @Preview(showBackground = true, showSystemUi = true)
+            @Composable
+            fun SummaryScreenPreview() {
+                StudentApplicationTheme {
+                    SummaryScreen(
+                        score = 7,
+                        totalQuestions = 10,
+                        onRetakeQuiz = {}
+                    )
+                }
+            }
+
 
 
 

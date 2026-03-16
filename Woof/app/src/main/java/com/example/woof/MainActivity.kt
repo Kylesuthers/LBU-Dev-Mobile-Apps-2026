@@ -38,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,20 +73,28 @@ class MainActivity : ComponentActivity() {
  */
 @Composable
 fun WoofApp() {
-    Scaffold { innerPadding ->
+    Scaffold(
+        topBar = { WoofTopAppBar() }   // ← now the top bar is active
+    ) { innerPadding ->
         LazyColumn(
-            contentPadding = innerPadding,
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
+            contentPadding = innerPadding,   // ← this now includes top bar height
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(R.dimen.padding_small)
+            )
         ) {
             items(dogs) { dog ->
                 DogItem(
                     dog = dog,
-                    modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
+                    modifier = Modifier.padding(
+                        horizontal = dimensionResource(R.dimen.padding_small)
+                    )
                 )
             }
         }
     }
 }
+
+
 
 /**
  * Composable that displays a list item containing a dog icon and their information.
@@ -160,6 +169,11 @@ fun WoofTopAppBar(modifier: Modifier = Modifier) {
                 )
             }
         },
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = MaterialTheme.colorScheme.background,
+            titleContentColor = MaterialTheme.colorScheme.onBackground
+        ),
+
         modifier = modifier
     )
 }
@@ -197,7 +211,7 @@ fun DogInformation(
 @Preview
 @Composable
 fun WoofPreview() {
-    WoofTheme(darkTheme = false) {
+    WoofTheme(darkTheme = true) {
         WoofApp()
     }
 }

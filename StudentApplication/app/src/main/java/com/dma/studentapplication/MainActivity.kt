@@ -142,6 +142,7 @@ fun StudentApplication() {
             AppScreen.SUMMARY -> SummaryScreen(
                 score = score,
                 totalQuestions = 10,
+                answerResults = answerResults,
                 onRetakeQuiz = {
                     currentScreenName = AppScreen.HOME.name
                     questionNumber = 1
@@ -338,6 +339,7 @@ fun QuestionScreen(
 fun SummaryScreen(
     score: Int,
     totalQuestions: Int,
+    answerResults: List<AnswerResult>,
     onRetakeQuiz: () -> Unit
 ) {
     QuizScreenContainer {

@@ -113,7 +113,7 @@ fun StudentApplication() {
                 )
             }
 
-            AppScreen.SUMMARY -> SummaryScreen()
+            AppScreen.SUMMARY -> SummaryScreen(score = score, total = 10)
         }
     }
 }
@@ -190,15 +190,16 @@ fun QuestionScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        answers.forEach { answer ->
+        answers.forEachIndexed { index, answer ->
             Button(
-                onClick = { },
+                onClick = { onAnswerSelected(index) },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = answer)
             }
             Spacer(modifier = Modifier.height(12.dp))
         }
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -213,7 +214,7 @@ fun QuestionScreen(
 
 
         @Composable
-fun SummaryScreen() {
+fun SummaryScreen(score: Int, total: Int) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -224,7 +225,7 @@ fun SummaryScreen() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "Your results will appear here.")
+        Text(text = "You scored $score out of $total .")
     }
 }
 

@@ -213,8 +213,8 @@ fun QuestionScreen(
 
 
 
-        @Composable
-fun SummaryScreen(score: Int, total: Int) {
+@Composable
+fun SummaryScreen(onRetakeQuiz: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -225,9 +225,20 @@ fun SummaryScreen(score: Int, total: Int) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "You scored $score out of $total .")
+        Text(text = "Your results will appear here.")
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        Button(
+            onClick = onRetakeQuiz,
+            modifier = Modifier.height(48.dp)
+        ) {
+            Text("Retake Quiz")
+        }
     }
 }
+
+
 
 
 
@@ -272,8 +283,9 @@ fun QuestionScreenPreview() {
 @Composable
 fun SummaryScreenPreview() {
     StudentApplicationTheme {
-        SummaryScreen(score = 6, total = 10)
+        SummaryScreen(onRetakeQuiz = {})
     }
 }
+
 
 

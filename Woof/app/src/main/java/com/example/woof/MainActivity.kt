@@ -211,7 +211,8 @@ fun DogInformation(
 @Preview
 @Composable
 fun WoofPreview() {
-    WoofTheme(darkTheme = true) {
+    WoofTheme(darkTheme = false
+    ) {
         WoofApp()
     }
 }

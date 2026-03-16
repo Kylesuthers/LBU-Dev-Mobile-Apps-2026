@@ -111,7 +111,12 @@ fun HomeScreen(onTopicSelected: (String) -> Unit) {
 }
 
 @Composable
-fun QuestionScreen(topic: String) {
+fun QuestionScreen(
+    topic: String,
+    questionNumber: Int,
+    questionText: String,
+    answers: List<String>
+) {
 
     Column(
         modifier = Modifier
@@ -120,22 +125,30 @@ fun QuestionScreen(topic: String) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Text(
-            text = topic
-        )
+        Text(text = topic)
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = "Question 1 of 10"
-        )
+        Text(text = "Question $questionNumber of 10")
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Text(
-            text = "Question text goes here"
-        )
+        Text(text = questionText)
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        answers.forEach { answer ->
+
+            Button(
+                onClick = { },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = answer)
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -184,7 +197,6 @@ fun QuestionScreen(topic: String) {
 
 
     }
-}
 
 
 @Composable

@@ -122,6 +122,9 @@ fun StudentApplication() {
                     score = 0
                 }
             )
+        }
+    }
+}
 
 
 

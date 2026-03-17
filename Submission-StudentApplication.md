@@ -17,12 +17,12 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 |   **Application Screen 1 ${\color{blue}-- Complete}$**   |   **Application Screen 2 ${\color{blue}-- Complete}$**    | **Application Screen 3 ${\color{blue}-- Complete}$**   |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 1](./images/studentapp1.jpg) | ![application part 2](./images/studentapp2.jpg) |  ![application part 3](./images/studentapp3.jpg) |
+| ![application part 1](./images/studentapp1.png) | ![application part 2](./images/studentapp2.png) |  ![application part 3](./images/studentapp3.png) |
 
 
 |   **Application Screen 4 ${\color{blue}-- Complete}$** |   **Application Screen 5 ${\color{green}-- todo}$**   |   **Application Screen 6 ${\color{green}-- todo}$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/studentappEX1.jpg) | ![application part 5](./images/placeholder.jpg) | ![application part 6](./images/placeholder.jpg) |
+| ![application part 4](./images/studentappEX1.png) | ![application part 5](./images/placeholder.jpg) | ![application part 6](./images/placeholder.jpg) |
 
 
 ---

@@ -45,10 +45,11 @@
 
     <string name="choose_topping">Choose topping</string>
     <string name="no_topping">No topping</string>
-    <string name="cherry">Cherry</string>
-    <string name="chocolate_drizzle">Chocolate Drizzle</string>
-    <string name="caramel_drizzle">Caramel Drizzle</string>
-    <string name="sprinkles">Sprinkles</string>
+    <string name="cherry">Cherry +$0.30 per cupcake</string>
+    <string name="chocolate_drizzle">Chocolate Drizzle +$0.40 per cupcake</string>
+    <string name="caramel_drizzle">Caramel Drizzle +$0.40 per cupcake</string>
+    <string name="sprinkles">Sprinkles +$0.20 per cupcake</string>
+
 
     <plurals name="cupcakes">
         <item quantity="one">%d cupcake</item>

@@ -118,12 +118,12 @@ class OrderViewModel : ViewModel() {
 
         var calculatedPrice = quantity * PRICE_PER_CUPCAKE
 
-        val toppingCost = when (topping) {
-            "No topping" -> 0.0
-            "Cherry" -> 0.30
-            "Chocolate Drizzle" -> 0.40
-            "Caramel Drizzle" -> 0.40
-            "Sprinkles" -> 0.20
+        val toppingCost = when {
+            topping.contains("No topping") -> 0.0
+            topping.contains("Cherry") -> 0.30
+            topping.contains("Chocolate Drizzle") -> 0.40
+            topping.contains("Caramel Drizzle") -> 0.40
+            topping.contains("Sprinkles") -> 0.20
             else -> 0.0
         }
 

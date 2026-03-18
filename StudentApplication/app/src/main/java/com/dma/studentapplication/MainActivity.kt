@@ -112,7 +112,7 @@ fun StudentApplication() {
 
                     currentScreenName = AppScreen.QUIZ.name
                 },
-                onVeiwHisory = {
+                onViewHistory = {
                     currentScreenName = AppScreen.HISTORY.name
                 }
             )
@@ -266,7 +266,7 @@ fun QuizPrimaryButton(
 
 @Composable
 fun HomeScreen(onTopicSelected: (String) -> Unit,
-onVeiwHisory: () -> Unit) {
+               onViewHisory: () -> Unit) {
     val topics = listOf(
         "Activity & Intent",
         "Jetpack Compose",
@@ -274,7 +274,7 @@ onVeiwHisory: () -> Unit) {
         "ViewModel & Room"
     )
 
-    Button(onClick = onVeiwHisory) {
+    Button(onClick = onViewHistory) {
         Text(text = "Quiz History")
     }
 

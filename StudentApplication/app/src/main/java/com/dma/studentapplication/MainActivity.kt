@@ -266,7 +266,7 @@ fun QuizPrimaryButton(
 
 @Composable
 fun HomeScreen(onTopicSelected: (String) -> Unit,
-               onViewHisory: () -> Unit) {
+               onViewHistory: () -> Unit) {
     val topics = listOf(
         "Activity & Intent",
         "Jetpack Compose",
@@ -508,8 +508,36 @@ fun SummaryAnswerCard(
 }
 
 @Composable
-fun QuizTopics() {
-    Text(text = "Quiz Topics")
+fun QuizHistoryScreen(
+    onBack: () -> Unit
+) {
+    QuizScreenContainer {
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "Quiz History",
+            style = MaterialTheme.typography.headlineLarge,
+            color = Color.White
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        QuizCard {
+            Text(
+                text = "No history yet",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        QuizPrimaryButton(
+            text = "Back",
+            onClick = onBack
+        )
+    }
 }
 
 @Preview(showBackground = true, showSystemUi = true)
@@ -561,6 +589,16 @@ fun SummaryScreenPreview() {
                 )
             ),
             onRetakeQuiz = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun QuizHistoryScreenPreview() {
+    StudentApplicationTheme(dynamicColor = false) {
+        QuizHistoryScreen(
+            onBack = {}
         )
     }
 }

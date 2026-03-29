@@ -49,8 +49,17 @@ import com.dma.studentapplication.model.AnswerResult
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
 
-class MainActivity : ComponentActivity() {
+// Added Data Class for History
+data class QuizAttempt(
+    val id: Int,
+    val topic: String,
+    val score: Int,
+    val totalQuestions: Int,
+    val date: Long,
+    val results: List<AnswerResult> = emptyList()
+)
 
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -71,7 +80,8 @@ enum class AppScreen {
     HOME,
     QUIZ,
     SUMMARY,
-    HISTORY
+    HISTORY,
+    HISTORY_DETAIL
 }
 
 @Composable
@@ -82,6 +92,10 @@ fun StudentApplication() {
     var questions by remember { mutableStateOf(listOf<com.dma.studentapplication.model.Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
 
+    // State for viewing history details
+    var selectedHistoryResults by remember { mutableStateOf<List<AnswerResult>>(emptyList()) }
+    var selectedHistoryScore by remember { mutableStateOf(0) }
+
     val answerResults = remember { mutableStateListOf<AnswerResult>() }
     val context = LocalContext.current
     val currentScreen = AppScreen.valueOf(currentScreenName)
@@ -91,7 +105,6 @@ fun StudentApplication() {
         contentAlignment = Alignment.Center
     ) {
         when (currentScreen) {
-
             AppScreen.HOME -> HomeScreen(
                 onTopicSelected = { topic ->
                     selectedTopic = topic
@@ -109,7 +122,6 @@ fun StudentApplication() {
 
                     val loader = QuestionLoader()
                     questions = loader.loadQuestionsFromAssets(context, fileName).questions
-
                     currentScreenName = AppScreen.QUIZ.name
                 },
                 onViewHistory = {
@@ -119,7 +131,6 @@ fun StudentApplication() {
 
             AppScreen.QUIZ -> {
                 val currentQuestion = questions[questionNumber - 1]
-
                 QuestionScreen(
                     topic = selectedTopic,
                     questionNumber = questionNumber,
@@ -130,9 +141,7 @@ fun StudentApplication() {
                         val correctAnswerText = currentQuestion.options[currentQuestion.correctAnswerIndex]
                         val isCorrect = selectedAnswerIndex == currentQuestion.correctAnswerIndex
 
-                        if (isCorrect) {
-                            score++
-                        }
+                        if (isCorrect) score++
 
                         answerResults.add(
                             AnswerResult(
@@ -166,9 +175,20 @@ fun StudentApplication() {
 
             AppScreen.HISTORY -> {
                 QuizHistoryScreen(
-                    onBack = {
-                        currentScreenName = AppScreen.HOME.name
+                    onBack = { currentScreenName = AppScreen.HOME.name },
+                    onQuizSelected = { results, savedScore ->
+                        selectedHistoryResults = results
+                        selectedHistoryScore = savedScore
+                        currentScreenName = AppScreen.HISTORY_DETAIL.name
                     }
+                )
+            }
+
+            AppScreen.HISTORY_DETAIL -> {
+                PastQuizView(
+                    score = selectedHistoryScore,
+                    answerResults = selectedHistoryResults,
+                    onBack = { currentScreenName = AppScreen.HISTORY.name }
                 )
             }
         }
@@ -274,10 +294,6 @@ fun HomeScreen(onTopicSelected: (String) -> Unit,
         "ViewModel & Room"
     )
 
-    Button(onClick = onViewHistory) {
-        Text(text = "Quiz History")
-    }
-
     QuizScreenContainer {
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -308,6 +324,12 @@ fun HomeScreen(onTopicSelected: (String) -> Unit,
                     Spacer(modifier = Modifier.height(14.dp))
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Button(onClick = onViewHistory) {
+            Text(text = "View History")
         }
     }
 }
@@ -414,8 +436,6 @@ fun SummaryScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Spacer(modifier = Modifier.height(14.dp))
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -509,7 +529,8 @@ fun SummaryAnswerCard(
 
 @Composable
 fun QuizHistoryScreen(
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onQuizSelected: (List<AnswerResult>, Int) -> Unit = { _, _ -> }
 ) {
     QuizScreenContainer {
 
@@ -525,9 +546,23 @@ fun QuizHistoryScreen(
 
         QuizCard {
             Text(
-                text = "No history yet",
-                style = MaterialTheme.typography.bodyLarge,
+                text = "Recent Attempts",
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Temporary test button to see PastQuizView
+            QuizPrimaryButton(
+                text = "View Sample History",
+                onClick = {
+                    val sample = listOf(
+                        AnswerResult("What is Kotlin?", "Language", "Language", true),
+                        AnswerResult("Is Room UI?", "Yes", "No", false)
+                    )
+                    onQuizSelected(sample, 1)
+                }
             )
         }
 
@@ -539,6 +574,64 @@ fun QuizHistoryScreen(
         )
     }
 }
+
+@Composable
+fun PastQuizView(
+    score: Int,
+    answerResults: List<AnswerResult>,
+    onBack: () -> Unit
+) {
+    QuizScreenContainer {
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "Quiz Review",
+            style = MaterialTheme.typography.headlineLarge,
+            color = Color.White
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        QuizCard {
+            Text(
+                text = "Final Score",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = "$score out of ${answerResults.size}",
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            itemsIndexed(answerResults) { index, result ->
+                SummaryAnswerCard(
+                    questionNumber = index + 1,
+                    result = result
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        QuizPrimaryButton(
+            text = "Back to History",
+            onClick = onBack
+        )
+    }
+}
+
+// --- PREVIEWS ---
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
@@ -556,12 +649,7 @@ fun QuestionScreenPreview() {
             topic = "Jetpack Compose",
             questionNumber = 1,
             questionText = "What is Jetpack Compose?",
-            answers = listOf(
-                "A UI toolkit",
-                "A database",
-                "A network library",
-                "A build tool"
-            ),
+            answers = listOf("A UI toolkit", "A database", "A network library", "A build tool"),
             onAnswerSelected = {}
         )
     }
@@ -575,18 +663,8 @@ fun SummaryScreenPreview() {
             score = 7,
             totalQuestions = 10,
             answerResults = listOf(
-                AnswerResult(
-                    questionText = "What is Jetpack Compose?",
-                    userAnswer = "A UI toolkit",
-                    correctAnswer = "A UI toolkit",
-                    isCorrect = true
-                ),
-                AnswerResult(
-                    questionText = "What does Room do?",
-                    userAnswer = "Network requests",
-                    correctAnswer = "Local database storage",
-                    isCorrect = false
-                )
+                AnswerResult("What is Jetpack Compose?", "A UI toolkit", "A UI toolkit", true),
+                AnswerResult("What does Room do?", "Network", "Database", false)
             ),
             onRetakeQuiz = {}
         )
@@ -597,7 +675,19 @@ fun SummaryScreenPreview() {
 @Composable
 fun QuizHistoryScreenPreview() {
     StudentApplicationTheme(dynamicColor = false) {
-        QuizHistoryScreen(
+        QuizHistoryScreen(onBack = {})
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun PastQuizViewPreview() {
+    StudentApplicationTheme(dynamicColor = false) {
+        PastQuizView(
+            score = 1,
+            answerResults = listOf(
+                AnswerResult("Sample Question", "My Answer", "Correct Answer", true)
+            ),
             onBack = {}
         )
     }

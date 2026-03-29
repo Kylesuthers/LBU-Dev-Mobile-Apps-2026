@@ -22,7 +22,7 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 |   **Application Screen 4 ${\color{blue}-- Complete}$** |   **Application Screen 5 ${\color{blue}-- Completed}$**   |   **Application Screen 6 ${\color{blue}-- Completed}$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/studentappEX1.png) | ![application part 5](./images/StudentAppEx2Screen4.png) | ![application part 6](./images/StudentAppEx2Screen5.png) |
+| ![application part 4](./images/studentappEX1.png) | ![application part 5](./images/StudentAppEx2Screen4a.png) | ![application part 6](./images/StudentAppEx2Screen5b.png) |
 
 
 ---

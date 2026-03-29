@@ -18,7 +18,7 @@ import androidx.room.PrimaryKey
 data class QuizAnswer(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
-    val attemptId: Long,
+    val attemptId: Int,
     val questionText: String,
     val userAnswer: String,
     val correctAnswer: String,

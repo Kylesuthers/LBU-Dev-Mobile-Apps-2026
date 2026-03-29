@@ -48,16 +48,7 @@ import androidx.compose.ui.unit.dp
 import com.dma.studentapplication.model.AnswerResult
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
-
-
-data class QuizAttempt(
-    val id: Int,
-    val topic: String,
-    val score: Int,
-    val totalQuestions: Int,
-    val date: Long,
-    val results: List<AnswerResult> = emptyList()
-)
+import com.dma.studentapplication.data.QuizAttempt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

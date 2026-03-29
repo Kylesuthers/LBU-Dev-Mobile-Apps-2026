@@ -49,7 +49,7 @@ import com.dma.studentapplication.model.AnswerResult
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 import com.dma.studentapplication.utils.QuestionLoader
 
-// Added Data Class for History
+
 data class QuizAttempt(
     val id: Int,
     val topic: String,
@@ -328,11 +328,13 @@ fun HomeScreen(onTopicSelected: (String) -> Unit,
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Button(onClick = onViewHistory) {
-            Text(text = "View History")
+        QuizPrimaryButton(
+            text = "View History",
+            onClick = onViewHistory
+        )
         }
     }
-}
+
 
 @Composable
 fun QuestionScreen(

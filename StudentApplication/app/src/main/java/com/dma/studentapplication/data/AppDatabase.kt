@@ -4,14 +4,14 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters // Added this
+import androidx.room.TypeConverters
 
 @Database(
-    entities = [QuizAttempt::class, QuizAnswer::class],
+    entities = [QuizAttempt::class],
     version = 1,
     exportSchema = false
 )
-@TypeConverters(Converters::class) // Added this line to register your JSON converter
+@TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun quizHistoryDao(): QuizHistoryDao
@@ -27,7 +27,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "quiz_history_database"
                 )
-                    .fallbackToDestructiveMigration() // Useful during development
+                    .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance
                 instance

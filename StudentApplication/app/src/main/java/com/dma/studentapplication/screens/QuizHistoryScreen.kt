@@ -43,7 +43,7 @@ import java.util.Locale
 fun QuizHistoryScreen(
     historyItems: List<QuizAttempt>,
     onBack: () -> Unit,
-    onQuizSelected: (List<AnswerResult>, Int) -> Unit
+    onQuizSelected: (List<AnswerResult>, Int, String, String) -> Unit
 ) {
     val topics = historyItems.map { it.topic }.distinct()
     var selectedTopic by remember { mutableStateOf("All") }
@@ -126,9 +126,14 @@ fun QuizHistoryScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filteredItems) { attempt ->
+                    val dateString = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault()).format(Date(attempt.date))
+
                     HistoryItemCard(
                         attempt = attempt,
-                        onClick = { onQuizSelected(attempt.results, attempt.score) }
+                        dateString = dateString,
+                        onClick = {
+                             onQuizSelected(attempt.results, attempt.score, attempt.topic, dateString)
+                        }
                     )
                 }
             }
@@ -146,10 +151,9 @@ fun QuizHistoryScreen(
 @Composable
 fun HistoryItemCard(
     attempt: QuizAttempt,
+    dateString: String,
     onClick: () -> Unit
 ) {
-    val dateString = SimpleDateFormat("dd MMM yyyy", Locale.getDefault()).format(Date(attempt.date))
-
     Card(
         modifier = Modifier
             .fillMaxWidth()

@@ -11,8 +11,7 @@ class QuizViewModel(application: Application) : AndroidViewModel(application) {
     private val db = AppDatabase.getDatabase(application)
     private val dao = db.quizHistoryDao()
 
-    // Fixed: Pointing to the new DAO function
-    val allHistory: Flow<List<QuizAttempt>> = dao.getAllAttempts()
+        val allHistory: Flow<List<QuizAttempt>> = dao.getAllAttempts()
 
     fun saveQuizResult(topic: String, score: Int, results: List<AnswerResult>) {
         viewModelScope.launch {

@@ -48,15 +48,16 @@ fun StudentApplication(
     val context = LocalContext.current
 
     val historyItems by quizViewModel.allHistory.collectAsState(initial = emptyList())
-
     var selectedTopic by rememberSaveable { mutableStateOf("") }
     var questionNumber by rememberSaveable { mutableStateOf(1) }
     var questions by remember { mutableStateOf(listOf<Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
     val answerResults = remember { mutableStateListOf<AnswerResult>() }
-
     var selectedHistoryResults by remember { mutableStateOf<List<AnswerResult>>(emptyList()) }
     var selectedHistoryScore by rememberSaveable { mutableStateOf(0) }
+    var selectedHistoryTopic by remember { mutableStateOf("") }
+    var selectedHistoryDate by remember { mutableStateOf("") }
+
 
     NavHost(
         navController = navController,
@@ -135,16 +136,21 @@ fun StudentApplication(
             QuizHistoryScreen(
                 historyItems = historyItems,
                 onBack = { navController.popBackStack() },
-                onQuizSelected = { results, s ->
+                onQuizSelected = { results, score, topic, date ->
                     selectedHistoryResults = results
-                    selectedHistoryScore = s
+                    selectedHistoryScore = score
+                    selectedHistoryTopic = topic
+                    selectedHistoryDate = date
                     navController.navigate(AppScreen.HISTORY_DETAIL.name)
                 }
+
             )
         }
 
         composable(AppScreen.HISTORY_DETAIL.name) {
             PastQuizView(
+                topic = selectedHistoryTopic,
+                date = selectedHistoryDate,
                 score = selectedHistoryScore,
                 answerResults = selectedHistoryResults,
                 onBack = { navController.popBackStack() }

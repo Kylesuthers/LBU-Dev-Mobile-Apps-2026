@@ -77,6 +77,9 @@ fun StudentApplication(
                         else -> ""
                     }
                     questions = QuestionLoader().loadQuestionsFromAssets(context, fileName).questions
+                        .shuffled()
+                        .take(10)
+
                     navController.navigate(AppScreen.QUIZ.name)
                 },
                 onViewHistory = { navController.navigate(AppScreen.HISTORY.name) }

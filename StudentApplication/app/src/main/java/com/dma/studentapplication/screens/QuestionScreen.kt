@@ -1,5 +1,6 @@
 package com.dma.studentapplication.screens
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
@@ -13,7 +14,8 @@ import com.dma.studentapplication.components.QuizCard
 import com.dma.studentapplication.components.QuizPrimaryButton
 import com.dma.studentapplication.components.QuizScreenContainer
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
-
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 @Composable
 fun QuestionScreen(
     topic: String,
@@ -23,40 +25,45 @@ fun QuestionScreen(
     onAnswerSelected: (Int) -> Unit
 ) {
     QuizScreenContainer {
-        Spacer(modifier = Modifier.height(12.dp))
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+        ) {
+            Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = topic,
-            style = MaterialTheme.typography.titleLarge,
-            color = Color.White
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "Question $questionNumber of 10",
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.White
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        QuizCard {
             Text(
-                text = questionText,
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                text = topic,
+                style = MaterialTheme.typography.titleLarge,
+                color = Color.White
             )
-        }
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-        answers.forEachIndexed { index, answer ->
-            QuizPrimaryButton(
-                text = answer,
-                onClick = { onAnswerSelected(index) }
+            Text(
+                text = "Question $questionNumber of 10",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White
             )
-            Spacer(modifier = Modifier.height(14.dp))
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            QuizCard {
+                Text(
+                    text = questionText,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            answers.forEachIndexed { index, answer ->
+                QuizPrimaryButton(
+                    text = answer,
+                    onClick = { onAnswerSelected(index) }
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+            }
         }
     }
 }

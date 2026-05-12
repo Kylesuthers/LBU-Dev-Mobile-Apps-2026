@@ -27,6 +27,7 @@ import com.dma.studentapplication.components.QuizScreenContainer
 import com.dma.studentapplication.model.AnswerResult
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
 
+
 @Composable
 fun SummaryScreen(
     score: Int,
@@ -35,6 +36,7 @@ fun SummaryScreen(
     onRetakeQuiz: () -> Unit
 ) {
     QuizScreenContainer {
+
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(

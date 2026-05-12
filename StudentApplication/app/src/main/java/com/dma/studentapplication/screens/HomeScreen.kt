@@ -1,10 +1,7 @@
 package com.dma.studentapplication.screens
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,6 +13,9 @@ import com.dma.studentapplication.components.QuizCard
 import com.dma.studentapplication.components.QuizPrimaryButton
 import com.dma.studentapplication.components.QuizScreenContainer
 import com.dma.studentapplication.ui.theme.StudentApplicationTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 fun HomeScreen(
@@ -31,8 +31,7 @@ fun HomeScreen(
 
     QuizScreenContainer {
         Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
+            modifier = Modifier.verticalScroll(rememberScrollState())
         ) {
             Spacer(modifier = Modifier.height(24.dp))
 

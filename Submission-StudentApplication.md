@@ -43,7 +43,7 @@ Development started with the provided starter code. In MainActivity, the starter
 
 The first stage of the project focused on replacing the starting screen with a functional home screen that displays the quiz topics and serves as the main navigation page for the application (commits 9aabb7a, 45e1dfd, 8f0ae7b). The quiz buttons were created to allow the user to select a quiz topic (Figure 1).
 
-![Figure 1](fig1.png)
+![Figure 1](./images/fig1.png)
 
 *Figure 1 Quiz topic button generation code.*
 
@@ -59,13 +59,13 @@ As the application developed, screen navigation became increasingly important as
 
 The initial navigation system was placed inside the StudentApplication composable using screen state management (c886a0c). This was achieved using an Enum called AppScreen and a currentScreen state variable using rememberSavable (Figure 2)
 
-![Figure 2](fig2.png)
+![Figure 2](./images/fig2.png)
 
 *Figure 2 Code displaying AppScreen Enum and rememberSaveable.*
 
 A when statement was also used to determine which screen composable to display based on the application state (figure 3).
 
-![Figure 3](fig3.png)
+![Figure 3](./images/fig3.png)
 
 *Figure 3 Composable selection based on the active AppScreen value.*
 
@@ -101,7 +101,7 @@ Whilst testing the application, the same questions were being used repeatedly, a
 
 As the application grew, additional logic was required to control quiz progression, answer selection, and score tracking. Initially, a score state variable was used via rememberSaveable, allowing the application to track the user’s score throughout the quiz (commit ad30efb). The user’s score was reset when a new quiz was selected. This ensured a fresh score for each quiz, preventing previous quiz attempts from affecting new ones (Figure 4). Question navigation and answer selection were added in commit 9b3f7d9 in the QuestionScreen. An onAnswerSelected callback was used to handle answer selection and determine whether the answer was correct. This callback also updated the score state and question number.
 
-![Figure 4](fig4.png)
+![Figure 4](./images/fig4.png)
 
 *Figure 4 The code snippet shows that each new quiz starts with a score of 0.*
 
@@ -111,7 +111,7 @@ State management was crucial to the application's development, as dynamic UI upd
 
 The SummaryScreen was updated in commits 691dd1f and 062e187 to display the final score and total of correct answers. A reset quiz button was also introduced in the SummaryScreen, allowing the user to return to the home screen once they had completed the quiz (commit f0b772c). This was expanded in commit 5a0d227 to reset the score, quiz number, and quiz state whenever a quiz was restarted (Figure 5).
 
-![Figure 5](fig5.png)
+![Figure 5](./images/fig5.png)
 
 *Figure 5 Code snippet showing question number and score reset on pressing the Restart Quiz button.*
 
@@ -125,7 +125,7 @@ A LazyColumn was introduced to assist with the dynamic display of the answered q
 
 SummaryScreen was extended further to introduce SummaryAnswerCard and colour-coded answer feedback; the border and label colours were dependent on the answer result. Correct answers used the primary colour and incorrect answers used the secondary colour (Figure 6). These cards displayed the question number, question text, selected answer, answer result, and, if incorrect, the correct answer. This was to improve user experience through quiz feedback and meet the requirements of extension 1.
 
-![Figure 6](fig6.png)
+![Figure 6](./images/fig6.png)
 
 *Figure 6 Code snippet showing the introduction of SummaryAnswerCard and the colour-coding feedback.*
 
@@ -137,7 +137,7 @@ Material Theme 3 was used throughout the application, providing a modern UI stru
 
 The application theme was customised using light and dark colour schemes, each for their respective screen modes, colour values such as Quiz Purple, QuizPink and QuizBlue for light mode and QuizPurpleDark, QuizPinkDark and QuizBlueDark for dark mode (Figure 7) this gave a consistent visual identity across the application (Commits deadcaf and d4a007a).
 
-![Figure 7](fig7.png)
+![Figure 7](./images/fig7.png)
 
 *Figure 7 Color.kt showing light and dark mode colour selections.*
 
@@ -155,7 +155,7 @@ Extension 2 required all completed quizzes to be stored in a ROOM database and a
 
 QuizAttempt was created in MainActivity to store quiz data: topic, score, quiz date, and results (commits ad88b71, 294a9c3 and Figure 8). This was later moved into the data package to improve code organisation and to ease project structure management (commit b7fa12c).
 
-![Figure 8](fig8.png)
+![Figure 8](./images/fig8.png)
 
 *Figure 8 QuizAttempt data class: showing the variables stored.*
 
@@ -169,7 +169,7 @@ The QuizHistoryScreen was created in commits b5cbfd0, 67d27ad and f17578d. The Q
 
 A drop-down filter was implemented in commit d25864c, which allowed users to filter quiz attempts by topic. Each topic only becomes available upon completion of a quiz on that topic. The filter ability allows users to locate previous tests quickly and more efficiently.
 
-![Figure 9](fig9.png)
+![Figure 9](./images/fig9.png)
 
 *Figure 9 DAO query retrieving quiz attempts ordered by date using Flow.*
 
@@ -179,7 +179,7 @@ A drop-down filter was implemented in commit d25864c, which allowed users to fil
 
 As the application became more complex, the ViewModel was introduced in commit d25864c to better manage quiz history data and to separate UI and application logic. A QuizViewModel was created to manage quiz history operations and move the database away from the composable screens. Before this, the composable directly interacted with the DAO and the ROOM database inside MainActivity, see Figure 10
 
-![Figure 10](fig10.png)
+![Figure 10](./images/fig10.png)
 
 *Figure 10: Direct DAO database insertion previously handled inside MainActivity before ViewModel implementation.*
 

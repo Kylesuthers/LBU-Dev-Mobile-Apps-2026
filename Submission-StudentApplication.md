@@ -39,7 +39,8 @@ This project was developed in stages using GitHub to store and document the proc
 
 # Initial Application Setup and Home Screen
 
-Development started with the provided starter code. In MainActivity, the starter code had Compose, Material Theme 3, an empty MainPage() composable, and preview support set up (commit 6b33305). When initially run, the application showed a blank screen in the emulator.
+Development started with the provided starter code. In MainActivity, the starter code had Compose, Material Theme 3, an empty MainPage() composable, and preview support set up (commit [6b33305](https://github.com/comp-bkt/dma-portfolio-exercises-2026-Kylesuthers/commit/6b33305))
+. When initially run, the application showed a blank screen in the emulator.
 
 The first stage of the project focused on replacing the starting screen with a functional home screen that displays the quiz topics and serves as the main navigation page for the application (commits 9aabb7a, 45e1dfd, 8f0ae7b). The quiz buttons were created to allow the user to select a quiz topic (Figure 1).
 

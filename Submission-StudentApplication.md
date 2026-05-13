@@ -17,26 +17,62 @@ PLEASE COMMIT TO THE MAIN BRANCH
 
 |   **Application Screen 1 ${\color{blue}-- Complete}$**   |   **Application Screen 2 ${\color{blue}-- Complete}$**    | **Application Screen 3 ${\color{blue}-- Complete}$**   |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 1](./images/StudentAppEx2RevisedScreen1.png) | ![application part 2](./images/studentapp2.png) |  ![application part 3](./images/studentapp3.png) |
+| ![application part 1](./images/StudentAppEx2Screen1a.png) | ![application part 2](./images/studentapp2.png) |  ![application part 3](./images/studentapp3.png) |
 
 
 |   **Application Screen 4 ${\color{blue}-- Complete}$** |   **Application Screen 5 ${\color{blue}-- Completed}$**   |   **Application Screen 6 ${\color{blue}-- Completed}$**    |
 |:-------------------------------------------:|:-------------------------------------------:|:-------------------------------------------:|
-| ![application part 4](./images/studentappEX1.png) | ![application part 5](./images/StudentAppEx2Screen4.png) | ![application part 6](./images/StudentAppEx2Screen5.png) |
+| ![application part 4](./images/studentappEX1.png) | ![application part 5](./images/StudentAppEx2Screen4a.png) | ![application part 6](./images/StudentAppEx2Screen5b.png) |
 
 
 ---
 
 # REFLECTIVE REPORT
 
-(As a guide, Indicative Content - lifecycle, activity, declarative UI (Compose), LazyLists, Serialization, ROOM, Recomposition, Orientation Changes, ViewModel, Design Patterns - please add to this list as appropriate 🙂 )
+# Student Application Reflective Report.
 
-Please format with appropriate markdown syntax - the choice of how to present it is up to you, suggestions are; long report, by feature, as a diary, by reference to commit points.
+The purpose of this project was to design and develop an Android quiz application utilising Kotlin and Jetpack Compose. The application lets users select from a range of quiz topics and complete a ten-question quiz one question at a time. Once completed, the application allows the user to view a summary of the quiz that details their score. 
 
-Code snippets and screenshots are encouraged to support your explanation
+These were the minimum requirements for the project:
 
-Remember to include how AI has supported your development and understanding if applicable
+- Users select from a range of quiz topics
+- Complete a ten-question quiz
+- Answer one question at a time
+- View a summary of the quiz that details their score
 
-Please limit the wordcount to a maximum of 3000 words
+Beyond these requirements, Extension 1 and Extension 2 were implemented. 
 
-Include a bibliography if appropriate - this is excluded from a word count
+## Extension 1
+
+Extension 1 required:
+
+- The addition of the questions they had answered
+- Using a colour-coding system to show them if they answered the questions correctly
+- The correct answer would be displayed for all incorrect answers
+
+## Extension 2
+
+Extension 2 required:
+
+- That all tests be stored in a ROOM database accessible via a new history feature
+- A filter selection option needed to be added based on the completed topic
+- Upon selection, they need to see:
+  - The question
+  - Answers
+  - Whether they were correct
+  - Using the colour-coding system
+
+## Development Process
+
+This project was developed in stages using GitHub to store and document the process with regular commits. 
+
+The application was built using Android development technologies such as:
+
+- Jetpack Compose
+- Navigation
+- ROOM
+- JSON deserialization
+- ViewModel
+- Flow
+- LazyColumn
+- Material 3 themes

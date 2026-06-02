@@ -50,13 +50,13 @@ fun StudentApplication(
     val historyItems by quizViewModel.allHistory.collectAsState(initial = emptyList())
     var selectedTopic by rememberSaveable { mutableStateOf("") }
     var questionNumber by rememberSaveable { mutableStateOf(1) }
-    var questions by remember { mutableStateOf(listOf<Question>()) }
+    var questions by rememberSaveable { mutableStateOf(listOf<Question>()) }
     var score by rememberSaveable { mutableStateOf(0) }
-    val answerResults = remember { mutableStateListOf<AnswerResult>() }
-    var selectedHistoryResults by remember { mutableStateOf<List<AnswerResult>>(emptyList()) }
+    val answerResults = rememberSaveable { mutableStateListOf<AnswerResult>() }
+    var selectedHistoryResults by rememberSaveable { mutableStateOf<List<AnswerResult>>(emptyList()) }
     var selectedHistoryScore by rememberSaveable { mutableStateOf(0) }
-    var selectedHistoryTopic by remember { mutableStateOf("") }
-    var selectedHistoryDate by remember { mutableStateOf("") }
+    var selectedHistoryTopic by rememberSaveable { mutableStateOf("") }
+    var selectedHistoryDate by rememberSaveable { mutableStateOf("") }
 
 
     NavHost(
